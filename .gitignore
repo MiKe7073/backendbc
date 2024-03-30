@@ -39,3 +39,5 @@ images/
 
 img/
 !images/users/noimage.jpg
+
+.sqlite
