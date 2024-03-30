@@ -32,7 +32,7 @@ export class User {
   gender: string;
 
   @Column({
-    default: 'No_Img.png',
+    default: 'noimage.jpg',
   })
   image: string;
 
