@@ -36,3 +36,6 @@ lerna-debug.log*
 
 images/
 !images/stocks/noimage.jpg
+
+img/
+!images/users/noimage.jpg
