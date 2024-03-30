@@ -10,10 +10,8 @@ export class RolesService {
   constructor(
     @InjectRepository(Role) private rolesRepository: Repository<Role>,
   ) {}
-
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   create(createRoleDto: CreateRoleDto) {
-    return 'This action adds a new role';
+    return this.rolesRepository.save(createRoleDto);
   }
 
   findAll() {
@@ -24,9 +22,11 @@ export class RolesService {
     return `This action returns a #${id} role`;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  update(id: number, updateRoleDto: UpdateRoleDto) {
-    return `This action updates a #${id} role`;
+  async update(id: number, updateRoleDto: UpdateRoleDto) {
+    await this.rolesRepository.findOneByOrFail({ id });
+    await this.rolesRepository.update(id, updateRoleDto);
+    const updatedRole = await this.rolesRepository.findOneBy({ id });
+    return updatedRole;
   }
 
   remove(id: number) {
