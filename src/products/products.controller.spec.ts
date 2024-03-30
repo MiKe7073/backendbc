@@ -1,20 +1,116 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { ProductsController } from './products.controller';
+/* eslint-disable prettier/prettier */
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Delete,
+  UseGuards,
+  UploadedFile,
+  UseInterceptors,
+} from '@nestjs/common';
 import { ProductsService } from './products.service';
+import { CreateProductDto } from './dto/create-product.dto';
+import { UpdateProductDto } from './dto/update-product.dto';
+import { AuthGuard } from 'src/auth/auth.guard';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { diskStorage } from 'multer';
+import { uuid } from 'uuidv4';
+import { extname } from 'path';
 
-describe('ProductsController', () => {
-  let controller: ProductsController;
+@UseGuards(AuthGuard)
+@Controller('products')
+export class ProductsController {
+  constructor(private readonly productsService: ProductsService) {}
 
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      controllers: [ProductsController],
-      providers: [ProductsService],
-    }).compile();
+  @Post()
+  @UseInterceptors(
+    FileInterceptor('file', {
+      storage: diskStorage({
+        destination: './public/images/products',
+        filename: (req, file, cb) => {
+          const name = uuid();
+          return cb(null, name + extname(file.originalname));
+        },
+      }),
+    }),
+  )
+  create(
+    @Body() createProductDto: CreateProductDto,
+    @UploadedFile() file: Express.Multer.File,
+  ) {
+    console.log(file);
+    console.log(createProductDto);
+    if (file) {
+      createProductDto.image = file.filename;
+    }
+    return this.productsService.create(createProductDto);
+  }
 
-    controller = module.get<ProductsController>(ProductsController);
-  });
+  @Get()
+  findAll() {
+    return this.productsService.findAll();
+  }
 
-  it('should be defined', () => {
-    expect(controller).toBeDefined();
-  });
-});
+  @Get('type/:typeId')
+  findAllByType(@Param('typeId') typeId: number) {
+    return this.productsService.findAllByType(typeId);
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.productsService.findOne(+id);
+  }
+
+  @Post(':id')
+  @UseInterceptors(
+    FileInterceptor('file', {
+      storage: diskStorage({
+        destination: './public/img/products',
+        filename: (req, file, cb) => {
+          const name = uuid();
+          return cb(null, name + extname(file.originalname));
+        },
+      }),
+    }),
+  )
+  update(
+    @Param('id') id: string,
+    @Body() updateProductDto: UpdateProductDto,
+    @UploadedFile() file: Express.Multer.File,
+  ) {
+    console.log(file);
+
+    if (file) {
+      updateProductDto.image = file.filename;
+    }
+    return this.productsService.update(+id, updateProductDto);
+  }
+
+  @Delete(':id')
+  remove(@Param('id') id: string) {
+    return this.productsService.remove(+id);
+  }
+
+  // @Post('upload')
+  // @UseInterceptors(
+  //   FileInterceptor('file', {
+  //     storage: diskStorage({
+  //       destination: './public/img/products',
+  //       filename: (req, file, cb) => {
+  //         const name = uuid();
+  //         return cb(null, name + extname(file.originalname));
+  //       },
+  //     }),
+  //   }),
+  // )
+  // uploadFile(
+  //   @Body() product: { name: string; age: number },
+  //   @UploadedFile() file: Express.Multer.File,
+  // ) {
+  //   console.log(product);
+  //   console.log(file.filename);
+  //   console.log(file.path);
+  // }
+}

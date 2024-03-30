@@ -1,4 +1,3 @@
-/* eslint-disable prettier/prettier */
 import {
   Controller,
   Get,
@@ -7,8 +6,8 @@ import {
   Param,
   Delete,
   UseGuards,
-  UploadedFile,
   UseInterceptors,
+  UploadedFile,
 } from '@nestjs/common';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
@@ -28,7 +27,7 @@ export class ProductsController {
   @UseInterceptors(
     FileInterceptor('file', {
       storage: diskStorage({
-        destination: './public/img/products',
+        destination: './public/images/products',
         filename: (req, file, cb) => {
           const name = uuid();
           return cb(null, name + extname(file.originalname));
@@ -40,8 +39,6 @@ export class ProductsController {
     @Body() createProductDto: CreateProductDto,
     @UploadedFile() file: Express.Multer.File,
   ) {
-    console.log(file);
-    console.log(createProductDto);
     if (file) {
       createProductDto.image = file.filename;
     }
@@ -67,7 +64,7 @@ export class ProductsController {
   @UseInterceptors(
     FileInterceptor('file', {
       storage: diskStorage({
-        destination: './public/img/products',
+        destination: './public/images/products',
         filename: (req, file, cb) => {
           const name = uuid();
           return cb(null, name + extname(file.originalname));
@@ -80,8 +77,6 @@ export class ProductsController {
     @Body() updateProductDto: UpdateProductDto,
     @UploadedFile() file: Express.Multer.File,
   ) {
-    console.log(file);
-
     if (file) {
       updateProductDto.image = file.filename;
     }
@@ -92,25 +87,4 @@ export class ProductsController {
   remove(@Param('id') id: string) {
     return this.productsService.remove(+id);
   }
-
-  // @Post('upload')
-  // @UseInterceptors(
-  //   FileInterceptor('file', {
-  //     storage: diskStorage({
-  //       destination: './public/img/products',
-  //       filename: (req, file, cb) => {
-  //         const name = uuid();
-  //         return cb(null, name + extname(file.originalname));
-  //       },
-  //     }),
-  //   }),
-  // )
-  // uploadFile(
-  //   @Body() product: { name: string; age: number },
-  //   @UploadedFile() file: Express.Multer.File,
-  // ) {
-  //   console.log(product);
-  //   console.log(file.filename);
-  //   console.log(file.path);
-  // }
 }
