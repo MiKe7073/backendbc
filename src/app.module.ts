@@ -39,6 +39,7 @@ import { AttendanceModule } from './attendance/attendance.module';
 import { Employee } from './employees/entities/employee.entity';
 import { Attendance } from './attendance/entities/attendance.entity';
 import { Status } from './status/entities/status.entity';
+import { StoreexpensesModule } from './storeexpenses/storeexpenses.module';
 
 @Module({
   imports: [
@@ -85,6 +86,7 @@ import { Status } from './status/entities/status.entity';
     EmployeesModule,
     StatusModule,
     AttendanceModule,
+    StoreexpensesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
