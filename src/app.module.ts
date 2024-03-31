@@ -39,6 +39,9 @@ import { AttendanceModule } from './attendance/attendance.module';
 import { Employee } from './employees/entities/employee.entity';
 import { Attendance } from './attendance/entities/attendance.entity';
 import { Status } from './status/entities/status.entity';
+import { ReceiptsModule } from './receipts/receipts.module';
+import { Receipt } from './receipts/entities/receipt.entity';
+import { ReceiptItem } from './receipts/entities/receiptItem.entity';
 
 @Module({
   imports: [
@@ -63,6 +66,8 @@ import { Status } from './status/entities/status.entity';
         PromotionItem,
         Attendance,
         Status,
+        Receipt,
+        ReceiptItem,
       ],
       synchronize: true,
     }),
@@ -85,6 +90,7 @@ import { Status } from './status/entities/status.entity';
     EmployeesModule,
     StatusModule,
     AttendanceModule,
+    ReceiptsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

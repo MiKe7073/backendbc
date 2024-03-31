@@ -8,6 +8,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { PromotionItem } from './promotionItem.entity';
+import { Receipt } from 'src/receipts/entities/receipt.entity';
 
 @Entity()
 export class Promotion {
@@ -41,4 +42,11 @@ export class Promotion {
   )
   @JoinTable()
   promotionItems?: PromotionItem[];
+
+  @ManyToMany(() => Receipt, (receipt) => receipt.promotions, {
+    onDelete: 'CASCADE',
+    nullable: true,
+  })
+  receipts: Receipt[];
+
 }

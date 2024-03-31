@@ -15,7 +15,7 @@ import { AuthGuard } from 'src/auth/auth.guard';
 @UseGuards(AuthGuard)
 @Controller('status')
 export class StatusController {
-  constructor(private readonly statusService: StatusService) { }
+  constructor(private readonly statusService: StatusService) {}
 
   @Post()
   create(@Body() createStatusDto: CreateStatusDto) {

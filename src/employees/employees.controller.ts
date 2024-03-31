@@ -21,7 +21,7 @@ import { AuthGuard } from 'src/auth/auth.guard';
 @UseGuards(AuthGuard)
 @Controller('employees')
 export class EmployeesController {
-  constructor(private readonly employeesService: EmployeesService) { }
+  constructor(private readonly employeesService: EmployeesService) {}
 
   @Post()
   @UseInterceptors(
@@ -46,7 +46,6 @@ export class EmployeesController {
     }
     return this.employeesService.create(createEmployeeDto);
   }
-
 
   @Get()
   findAll() {

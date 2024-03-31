@@ -9,9 +9,10 @@ import { UpdateEmployeeDto } from './dto/update-employee.dto';
 @Injectable()
 export class EmployeesService {
   constructor(
-    @InjectRepository(Employee) private employeeRepository: Repository<Employee>,
+    @InjectRepository(Employee)
+    private employeeRepository: Repository<Employee>,
     @InjectRepository(Status) private statusRepository: Repository<Status>,
-  ) { }
+  ) {}
 
   create(createEmployeeDto: CreateEmployeeDto) {
     const employee = new Employee();
