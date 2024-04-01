@@ -2,6 +2,7 @@ import { Buystockorder } from 'src/buystock-orders/entities/buystock-order.entit
 import { Order } from 'src/orders/entities/order.entity';
 import { Receipt } from 'src/receipts/entities/receipt.entity';
 import { Role } from 'src/roles/entities/role.entity';
+import { Usestockorder } from 'src/usestock-orders/entities/usestock-order.entity';
 import {
   Entity,
   PrimaryGeneratedColumn,
@@ -50,6 +51,9 @@ export class User {
 
   @OneToMany(() => Buystockorder, (buystockorders) => buystockorders.user)
   buystockorders: Buystockorder[];
+
+  @OneToMany(() => Usestockorder, (usestockorders) => usestockorders.user)
+  usestockorders: Usestockorder[];
 
   @OneToMany(() => Receipt, (receipt) => receipt.user)
   receipts: Receipt[];
