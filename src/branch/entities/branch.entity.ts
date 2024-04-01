@@ -19,5 +19,5 @@ export class Branch {
   tels: string;
 
   @OneToMany(() => Stock, (stock) => stock.branch)
-  stock: Stock;
+  stock: Stock[];
 }

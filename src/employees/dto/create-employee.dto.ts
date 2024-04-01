@@ -1,9 +1,8 @@
 export class CreateEmployeeDto {
-    name: string;
-    tel: string;
-    salary: string;
-    dateIn: string;
-    image?: string;
-    status: string;
-  }
-  
+  name: string;
+  tel: string;
+  salary: string;
+  dateIn: string;
+  image?: string;
+  status: string;
+}

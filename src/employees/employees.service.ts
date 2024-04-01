@@ -9,9 +9,10 @@ import { UpdateEmployeeDto } from './dto/update-employee.dto';
 @Injectable()
 export class EmployeesService {
   constructor(
-    @InjectRepository(Employee) private employeeRepository: Repository<Employee>,
+    @InjectRepository(Employee)
+    private employeeRepository: Repository<Employee>,
     @InjectRepository(Status) private statusRepository: Repository<Status>,
-  ) { }
+  ) {}
 
   create(createEmployeeDto: CreateEmployeeDto) {
     const employee = new Employee();
@@ -47,7 +48,7 @@ export class EmployeesService {
     if (updateEmployeeDto.image && updateEmployeeDto.image !== '') {
       employee.image = updateEmployeeDto.image;
     }
-    
+
     const updateEmployee = await this.employeeRepository.findOneOrFail({
       where: { id },
       relations: { status: true },

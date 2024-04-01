@@ -65,7 +65,7 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
         PromotionItem,
         Attendance,
         Status,
-        StoreExpenses
+        StoreExpenses,
       ],
       synchronize: true,
     }),
