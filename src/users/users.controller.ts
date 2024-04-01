@@ -28,7 +28,7 @@ export class UsersController {
   @UseInterceptors(
     FileInterceptor('file', {
       storage: diskStorage({
-        destination: './public/img/users',
+        destination: './public/images/users',
         filename: (req, file, cb) => {
           const name = uuid();
           return cb(null, name + extname(file.originalname));
@@ -62,7 +62,7 @@ export class UsersController {
   @UseInterceptors(
     FileInterceptor('file', {
       storage: diskStorage({
-        destination: './public/img/users',
+        destination: './public/images/users',
         filename: (req, file, cb) => {
           const name = uuid();
           return cb(null, name + extname(file.originalname));
@@ -92,7 +92,7 @@ export class UsersController {
   @UseInterceptors(
     FileInterceptor('file', {
       storage: diskStorage({
-        destination: './public/img/users',
+        destination: './public/images/users',
         filename: (req, file, cb) => {
           const name = uuid();
           return cb(null, name + extname(file.originalname));

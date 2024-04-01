@@ -1,6 +1,6 @@
 import { OrderItem } from 'src/orders/entities/orderItem.entity';
+import { ReceiptItem } from 'src/receipts/entities/receiptItem.entity';
 import { Type } from 'src/types/entities/type.entity';
-
 import {
   Entity,
   PrimaryGeneratedColumn,
@@ -22,9 +22,7 @@ export class Product {
   @Column()
   price: number;
 
-  @Column({
-    default: 'No_Img.png',
-  })
+  @Column({ default: 'noimage.jpg' })
   image: string;
 
   @CreateDateColumn()
@@ -33,9 +31,17 @@ export class Product {
   @UpdateDateColumn()
   updated: Date;
 
+  @Column({ nullable: true })
+  typeId: number;
+
   @ManyToOne(() => Type, (type) => type.products)
   type: Type;
 
   @OneToMany(() => OrderItem, (orderItem) => orderItem.product)
   orderItems: OrderItem[];
+
+  @OneToMany(() => ReceiptItem, (receiptItem) => receiptItem.product, {
+    onDelete: 'CASCADE',
+  })
+  receiptItems: ReceiptItem[];
 }

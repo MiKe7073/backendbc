@@ -12,6 +12,4 @@ export class CreateBranchDto {
 
   @IsNotEmpty()
   tels: string;
-
-  stock: string;
 }

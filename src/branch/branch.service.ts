@@ -18,7 +18,6 @@ export class BranchService {
     branch.maneger = createBranchDto.maneger;
     branch.name = createBranchDto.name;
     branch.tels = createBranchDto.tels;
-    branch.stock = JSON.parse(createBranchDto.stock);
     return this.branchsRepository.save(branch);
   }
 
@@ -38,7 +37,6 @@ export class BranchService {
     branch.maneger = updateBranchDto.maneger;
     branch.name = updateBranchDto.name;
     branch.tels = updateBranchDto.tels;
-    branch.stock = JSON.parse(updateBranchDto.stock);
     this.branchsRepository.save(branch);
     const result = await this.branchsRepository.findOne({
       where: { id },

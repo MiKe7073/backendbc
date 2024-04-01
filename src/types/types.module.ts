@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypesService } from './types.service';
-import { TypeOrmModule } from '@nestjs/typeorm';
 import { TypesController } from './types.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { Type } from './entities/type.entity';
 
 @Module({

@@ -33,8 +33,17 @@ import { BuystockOrdersModule } from './buystock-orders/buystock-orders.module';
 import { Buystockorder } from './buystock-orders/entities/buystock-order.entity';
 import { BuyStock } from './buystocks/entities/buyStock.entity';
 import { BuystockorderItem } from './buystock-orders/entities/buystock-orderitem.entity';
+import { EmployeesModule } from './employees/employees.module';
+import { StatusModule } from './status/status.module';
 import { AttendanceModule } from './attendance/attendance.module';
+import { Employee } from './employees/entities/employee.entity';
 import { Attendance } from './attendance/entities/attendance.entity';
+import { Status } from './status/entities/status.entity';
+import { ReceiptsModule } from './receipts/receipts.module';
+import { Receipt } from './receipts/entities/receipt.entity';
+import { ReceiptItem } from './receipts/entities/receiptItem.entity';
+import { StoreexpensesModule } from './storeexpenses/storeexpenses.module';
+import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
 
 @Module({
   imports: [
@@ -55,8 +64,14 @@ import { Attendance } from './attendance/entities/attendance.entity';
         BuystockorderItem,
         Member,
         Order,
+        Employee,
         Promotion,
         PromotionItem,
+        Attendance,
+        Status,
+        Receipt,
+        ReceiptItem,
+        StoreExpenses,
       ],
       synchronize: true,
     }),
@@ -77,7 +92,11 @@ import { Attendance } from './attendance/entities/attendance.entity';
     OrdersModule,
     AuthModule,
     BuystockOrdersModule,
+    EmployeesModule,
+    StatusModule,
     AttendanceModule,
+    ReceiptsModule,
+    StoreexpensesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

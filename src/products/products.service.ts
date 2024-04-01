@@ -15,6 +15,7 @@ export class ProductsService {
     product.name = createProductDto.name;
     product.price = parseFloat(createProductDto.price);
     product.type = JSON.parse(createProductDto.type);
+    console.log(product);
     if (createProductDto.image && createProductDto.image !== '') {
       product.image = createProductDto.image;
     }

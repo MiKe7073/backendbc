@@ -8,10 +8,11 @@ import {
   Delete,
   UseGuards,
 } from '@nestjs/common';
-import { AuthGuard } from 'src/auth/auth.guard';
 import { TypesService } from './types.service';
 import { CreateTypeDto } from './dto/create-type.dto';
 import { UpdateTypeDto } from './dto/update-type.dto';
+import { AuthGuard } from 'src/auth/auth.guard';
+
 @UseGuards(AuthGuard)
 @Controller('types')
 export class TypesController {
