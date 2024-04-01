@@ -1,4 +1,3 @@
-/* eslint-disable prettier/prettier */
 import { Employee } from 'src/employees/entities/employee.entity';
 import {
   Column,

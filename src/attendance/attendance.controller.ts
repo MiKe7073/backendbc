@@ -1,10 +1,10 @@
-import { Controller, Get, Post, Body, Param, Patch } from '@nestjs/common';
-import { AttendanceService } from './attendance.service';
-import { Attendance } from './entities/attendance.entity';
-import { CreateAttendanceDto } from './dto/create-attendance.dto';
-import { UpdateAttendanceDto } from './dto/update-attendance.dto';
+import { Controller, Get, Post, Body, Param, Patch } from "@nestjs/common";
+import { AttendanceService } from "./attendance.service";
+import { Attendance } from "./entities/attendance.entity";
+import { CreateAttendanceDto } from "./dto/create-attendance.dto";
+import { UpdateAttendanceDto } from "./dto/update-attendance.dto";
 
-@Controller('attendance')
+@Controller("attendance")
 export class AttendanceController {
   constructor(private readonly attendanceService: AttendanceService) {}
   @Get()
@@ -12,8 +12,8 @@ export class AttendanceController {
     return this.attendanceService.findAll();
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string): Promise<Attendance> {
+  @Get(":id")
+  findOne(@Param("id") id: string): Promise<Attendance> {
     return this.attendanceService.findOne(+id);
   }
 
@@ -24,9 +24,9 @@ export class AttendanceController {
     return this.attendanceService.createAttendance(createAttendanceDto);
   }
 
-  @Patch(':id')
+  @Patch(":id")
   update(
-    @Param('id') id: string,
+    @Param("id") id: string,
     @Body() updateAttendanceDto: UpdateAttendanceDto,
   ): Promise<Attendance> {
     return this.attendanceService.updateAttendance(+id, updateAttendanceDto);
