@@ -6,4 +6,3 @@ export class CreateEmployeeDto {
     image?: string;
     status: string;
   }
-  
