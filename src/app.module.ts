@@ -28,10 +28,8 @@ import { TypesModule } from './types/types.module';
 import { AuthModule } from './auth/auth.module';
 import { OrdersModule } from './orders/orders.module';
 
-import { BuyStocksModule } from './buystocks/buyStocks.module';
 import { BuystockOrdersModule } from './buystock-orders/buystock-orders.module';
 import { Buystockorder } from './buystock-orders/entities/buystock-order.entity';
-import { BuyStock } from './buystocks/entities/buyStock.entity';
 import { BuystockorderItem } from './buystock-orders/entities/buystock-orderitem.entity';
 import { EmployeesModule } from './employees/employees.module';
 import { StatusModule } from './status/status.module';
@@ -51,6 +49,7 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
       type: 'sqlite',
       database: 'mydb.sqlite',
       entities: [
+        Attendance,
         User,
         Role,
         OrderItem,
@@ -58,7 +57,6 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
         Product,
         Branch,
         Stock,
-        BuyStock,
         Buystockorder,
         BuystockorderItem,
         Member,
@@ -77,6 +75,7 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'public'),
     }),
+    AttendanceModule,
     RolesModule,
     TypesModule,
     ProductsModule,
@@ -86,7 +85,6 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
     BranchModule,
     StocksModule,
     PromotionsModule,
-    BuyStocksModule,
     OrdersModule,
     AuthModule,
     BuystockOrdersModule,

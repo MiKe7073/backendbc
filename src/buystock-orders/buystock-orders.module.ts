@@ -5,16 +5,11 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Buystockorder } from './entities/buystock-order.entity';
 import { BuystockorderItem } from './entities/buystock-orderitem.entity';
 import { User } from 'src/users/entities/user.entity';
-import { BuyStock } from 'src/buystocks/entities/buyStock.entity';
+import { Stock } from 'src/stocks/entities/stock.entity';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([
-      Buystockorder,
-      BuystockorderItem,
-      User,
-      BuyStock,
-    ]),
+    TypeOrmModule.forFeature([Buystockorder, BuystockorderItem, User, Stock]),
   ],
   controllers: [BuystockOrdersController],
   providers: [BuystockOrdersService],

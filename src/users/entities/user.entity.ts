@@ -8,9 +8,8 @@ import {
   Column,
   CreateDateColumn,
   UpdateDateColumn,
-  ManyToMany,
-  JoinTable,
   OneToMany,
+  ManyToOne,
 } from 'typeorm';
 
 @Entity()
@@ -43,9 +42,8 @@ export class User {
   @UpdateDateColumn()
   updated: Date;
 
-  @ManyToMany(() => Role, (role) => role.users, { cascade: true })
-  @JoinTable()
-  roles: Role[];
+  @ManyToOne(() => Role, (role) => role.users)
+  role: Role;
 
   @OneToMany(() => Order, (order) => order.user)
   orders: Order[];

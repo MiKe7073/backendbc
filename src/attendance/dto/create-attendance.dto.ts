@@ -1,5 +1,5 @@
 // create-attendance.dto.ts
-import { IsDateString, IsString } from 'class-validator';
+import { IsString } from 'class-validator';
 
 export class CreateAttendanceDto {
   @IsString()
@@ -8,12 +8,8 @@ export class CreateAttendanceDto {
   @IsString()
   date: string;
 
-  @IsDateString()
-  clockIn?: string;
-
-  @IsDateString()
-  clockOut?: string;
-
   @IsString()
+  clockIn?: string;
+  clockOut?: string;
   workedTime?: string;
 }
