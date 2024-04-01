@@ -48,5 +48,4 @@ export class Promotion {
     nullable: true,
   })
   receipts: Receipt[];
-
 }

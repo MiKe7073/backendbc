@@ -1,10 +1,8 @@
 export class CreateEmployeeDto {
   name: string;
   tel: string;
-  salary: number;
+  salary: string;
   dateIn: string;
-  checkIn: string;
-  checkOut: string;
   image?: string;
   status: string;
 }

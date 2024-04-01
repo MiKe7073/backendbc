@@ -26,12 +26,6 @@ export class Employee {
   @Column()
   dateIn: string;
 
-  @Column()
-  checkIn: string;
-
-  @Column()
-  checkOut: string;
-
   @Column({
     default: 'No_Img.png',
   })
@@ -39,7 +33,7 @@ export class Employee {
 
   @ManyToOne(() => Status, (status) => status.employees)
   @JoinTable()
-  status: Status;
+  status: Status[];
 
   @OneToMany(() => Attendance, (attendance) => attendance.employee)
   attendances: Attendance[];

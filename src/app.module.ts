@@ -42,6 +42,8 @@ import { Status } from './status/entities/status.entity';
 import { ReceiptsModule } from './receipts/receipts.module';
 import { Receipt } from './receipts/entities/receipt.entity';
 import { ReceiptItem } from './receipts/entities/receiptItem.entity';
+import { StoreexpensesModule } from './storeexpenses/storeexpenses.module';
+import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
 
 @Module({
   imports: [
@@ -68,6 +70,7 @@ import { ReceiptItem } from './receipts/entities/receiptItem.entity';
         Status,
         Receipt,
         ReceiptItem,
+        StoreExpenses,
       ],
       synchronize: true,
     }),
@@ -91,6 +94,7 @@ import { ReceiptItem } from './receipts/entities/receiptItem.entity';
     StatusModule,
     AttendanceModule,
     ReceiptsModule,
+    StoreexpensesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
