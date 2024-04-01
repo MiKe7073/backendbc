@@ -26,5 +26,4 @@ export class Branch {
     onDelete: 'CASCADE',
   })
   receipts: Receipt[];
-  
 }
