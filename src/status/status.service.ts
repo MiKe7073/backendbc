@@ -9,7 +9,7 @@ import { Repository } from 'typeorm';
 export class StatusService {
   constructor(
     @InjectRepository(Status) private statusRepository: Repository<Status>,
-  ) { }
+  ) {}
   create(createStatusDto: CreateStatusDto) {
     return 'This action adds a new status';
   }

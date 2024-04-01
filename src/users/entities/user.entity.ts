@@ -1,5 +1,6 @@
 import { Buystockorder } from 'src/buystock-orders/entities/buystock-order.entity';
 import { Order } from 'src/orders/entities/order.entity';
+import { Receipt } from 'src/receipts/entities/receipt.entity';
 import { Role } from 'src/roles/entities/role.entity';
 import {
   Entity,
@@ -51,4 +52,7 @@ export class User {
 
   @OneToMany(() => Buystockorder, (buystockorders) => buystockorders.user)
   buystockorders: Buystockorder[];
+
+  @OneToMany(() => Receipt, (receipt) => receipt.user)
+  receipts: Receipt[];
 }

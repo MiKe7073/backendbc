@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Receipt } from 'src/receipts/entities/receipt.entity';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class Member {
@@ -13,4 +14,7 @@ export class Member {
 
   @Column()
   point: string;
+
+  @OneToMany(() => Receipt, (receipt) => receipt.member)
+  receipts: Receipt[];
 }

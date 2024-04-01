@@ -25,11 +25,16 @@ export class StocksService {
     return this.StocksRepository.save(stock);
   }
   findAll() {
-    return this.StocksRepository.find();
+    return this.StocksRepository.find({
+      relations: { branch: true },
+    });
   }
 
   findOne(id: number) {
-    return this.StocksRepository.findOneBy({ id: id });
+    return this.StocksRepository.findOneOrFail({
+      where: { id },
+      relations: { branch: true },
+    });
   }
 
   async update(id: number, updateStockDto: UpdateStockDto) {

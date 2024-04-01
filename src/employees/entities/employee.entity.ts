@@ -25,7 +25,7 @@ export class Employee {
 
   @Column()
   dateIn: string;
-  
+
   @Column({
     default: 'No_Img.png',
   })

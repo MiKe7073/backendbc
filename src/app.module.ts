@@ -39,6 +39,9 @@ import { AttendanceModule } from './attendance/attendance.module';
 import { Employee } from './employees/entities/employee.entity';
 import { Attendance } from './attendance/entities/attendance.entity';
 import { Status } from './status/entities/status.entity';
+import { ReceiptsModule } from './receipts/receipts.module';
+import { Receipt } from './receipts/entities/receipt.entity';
+import { ReceiptItem } from './receipts/entities/receiptItem.entity';
 import { StoreexpensesModule } from './storeexpenses/storeexpenses.module';
 import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
 
@@ -65,7 +68,9 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
         PromotionItem,
         Attendance,
         Status,
-        StoreExpenses
+        Receipt,
+        ReceiptItem,
+        StoreExpenses,
       ],
       synchronize: true,
     }),
@@ -88,6 +93,7 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
     EmployeesModule,
     StatusModule,
     AttendanceModule,
+    ReceiptsModule,
     StoreexpensesModule,
   ],
   controllers: [AppController],

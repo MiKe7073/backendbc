@@ -1,4 +1,5 @@
 import { OrderItem } from 'src/orders/entities/orderItem.entity';
+import { ReceiptItem } from 'src/receipts/entities/receiptItem.entity';
 import { Type } from 'src/types/entities/type.entity';
 import {
   Entity,
@@ -38,4 +39,9 @@ export class Product {
 
   @OneToMany(() => OrderItem, (orderItem) => orderItem.product)
   orderItems: OrderItem[];
+
+  @OneToMany(() => ReceiptItem, (receiptItem) => receiptItem.product, {
+    onDelete: 'CASCADE',
+  })
+  receiptItems: ReceiptItem[];
 }

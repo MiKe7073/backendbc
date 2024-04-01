@@ -8,8 +8,9 @@ import { Repository } from 'typeorm';
 @Injectable()
 export class StoreexpensesService {
   constructor(
-    @InjectRepository(StoreExpenses) private storeexpensesRepository: Repository<StoreExpenses>
-  ) { }
+    @InjectRepository(StoreExpenses)
+    private storeexpensesRepository: Repository<StoreExpenses>,
+  ) {}
   create(createStoreexpenseDto: CreateStoreexpenseDto) {
     const storeexpenses = new StoreExpenses();
     storeexpenses.type = createStoreexpenseDto.type;
@@ -28,7 +29,7 @@ export class StoreexpensesService {
       where: { id },
     });
   }
-  
+
   async update(id: number, updateStoreexpenseDto: UpdateStoreexpenseDto) {
     const storeexpenses = await this.storeexpensesRepository.findOneOrFail({
       where: { id },
@@ -38,7 +39,7 @@ export class StoreexpensesService {
     storeexpenses.status = updateStoreexpenseDto.status;
     storeexpenses.total = updateStoreexpenseDto.total;
     storeexpenses.due_date = updateStoreexpenseDto.due_date;
-    
+
     this.storeexpensesRepository.save(storeexpenses);
     const updateStoreexpense = await this.storeexpensesRepository.findOne({
       where: { id },
@@ -48,9 +49,10 @@ export class StoreexpensesService {
   }
 
   async remove(id: number) {
-    const deleteStoreExpenses = await this.storeexpensesRepository.findOneOrFail({
-      where: { id },
-    });
+    const deleteStoreExpenses =
+      await this.storeexpensesRepository.findOneOrFail({
+        where: { id },
+      });
     await this.storeexpensesRepository.remove(deleteStoreExpenses);
 
     return deleteStoreExpenses;
