@@ -49,6 +49,7 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
       type: 'sqlite',
       database: 'mydb.sqlite',
       entities: [
+        Attendance,
         User,
         Role,
         OrderItem,
@@ -74,6 +75,7 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'public'),
     }),
+    AttendanceModule,
     RolesModule,
     TypesModule,
     ProductsModule,
