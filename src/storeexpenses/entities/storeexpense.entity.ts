@@ -1,16 +1,11 @@
-import { Attendance } from 'src/attendance/entities/attendance.entity';
-import { Status } from 'src/status/entities/status.entity';
 import {
   Column,
   Entity,
-  JoinTable,
-  ManyToOne,
-  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 
 @Entity()
-export class Employee {
+export class StoreExpenses {
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -25,5 +20,4 @@ export class Employee {
 
   @Column()
   due_date: string;
-
 }

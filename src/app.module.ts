@@ -40,6 +40,7 @@ import { Employee } from './employees/entities/employee.entity';
 import { Attendance } from './attendance/entities/attendance.entity';
 import { Status } from './status/entities/status.entity';
 import { StoreexpensesModule } from './storeexpenses/storeexpenses.module';
+import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
 
 @Module({
   imports: [
@@ -64,6 +65,7 @@ import { StoreexpensesModule } from './storeexpenses/storeexpenses.module';
         PromotionItem,
         Attendance,
         Status,
+        StoreExpenses
       ],
       synchronize: true,
     }),
