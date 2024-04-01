@@ -20,10 +20,11 @@ export class Branch {
   tels: string;
 
   @OneToMany(() => Stock, (stock) => stock.branch)
-  stock: Stock;
+  stock: Stock[];
 
   @OneToMany(() => Receipt, (receipt) => receipt.branch, {
     onDelete: 'CASCADE',
   })
   receipts: Receipt[];
+  
 }
