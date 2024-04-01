@@ -7,7 +7,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { Buystockorder } from './buystock-order.entity';
-import { BuyStock } from 'src/buystocks/entities/buyStock.entity';
+import { Stock } from 'src/stocks/entities/stock.entity';
 
 @Entity()
 export class BuystockorderItem {
@@ -41,6 +41,6 @@ export class BuystockorderItem {
   )
   buystockorders: Buystockorder;
 
-  @ManyToOne(() => BuyStock, (buyStock) => buyStock.buystockorderItems)
-  buystock: BuyStock;
+  @ManyToOne(() => Stock, (stock) => stock.buystockorderItems)
+  stock: Stock;
 }

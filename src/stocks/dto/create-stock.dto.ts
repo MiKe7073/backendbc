@@ -4,6 +4,8 @@ export class CreateStockDto {
   @IsNotEmpty()
   name: string;
   @IsNotEmpty()
+  price: string;
+  @IsNotEmpty()
   min: string;
   @IsNotEmpty()
   balance: string;

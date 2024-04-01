@@ -1,5 +1,12 @@
 import { Branch } from 'src/branch/entities/branch.entity';
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { BuystockorderItem } from 'src/buystock-orders/entities/buystock-orderitem.entity';
+import {
+  Column,
+  Entity,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity()
 export class Stock {
@@ -11,6 +18,9 @@ export class Stock {
 
   @Column({ default: 'noimage.jpg' })
   image: string;
+
+  @Column()
+  price: number;
 
   @Column()
   min: number;
@@ -28,4 +38,10 @@ export class Stock {
 
   @ManyToOne(() => Branch, (branch) => branch.stock)
   branch: Branch;
+
+  @OneToMany(
+    () => BuystockorderItem,
+    (buystockorderItems) => buystockorderItems.stock,
+  )
+  buystockorderItems: BuystockorderItem[];
 }
