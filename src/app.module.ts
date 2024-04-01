@@ -33,6 +33,8 @@ import { BuystockOrdersModule } from './buystock-orders/buystock-orders.module';
 import { Buystockorder } from './buystock-orders/entities/buystock-order.entity';
 import { BuyStock } from './buystocks/entities/buyStock.entity';
 import { BuystockorderItem } from './buystock-orders/entities/buystock-orderitem.entity';
+import { AttendanceModule } from './attendance/attendance.module';
+import { Attendance } from './attendance/entities/attendance.entity';
 
 @Module({
   imports: [
@@ -40,6 +42,7 @@ import { BuystockorderItem } from './buystock-orders/entities/buystock-orderitem
       type: 'sqlite',
       database: 'mydb.sqlite',
       entities: [
+        Attendance,
         User,
         Role,
         OrderItem,
@@ -60,6 +63,7 @@ import { BuystockorderItem } from './buystock-orders/entities/buystock-orderitem
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'public'),
     }),
+    AttendanceModule,
     RolesModule,
     TypesModule,
     ProductsModule,
@@ -73,6 +77,7 @@ import { BuystockorderItem } from './buystock-orders/entities/buystock-orderitem
     OrdersModule,
     AuthModule,
     BuystockOrdersModule,
+    AttendanceModule,
   ],
   controllers: [AppController],
   providers: [AppService],
