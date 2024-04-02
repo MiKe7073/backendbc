@@ -1,1 +1,5 @@
-export class CreateCheckstockDto {}
+export class CreateCheckstockDto {
+  Checkstockitem: {
+    stockId: number;
+  }[];
+}

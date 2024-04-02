@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { CheckstockService } from './checkstock.service';
 import { CreateCheckstockDto } from './dto/create-checkstock.dto';
 import { UpdateCheckstockDto } from './dto/update-checkstock.dto';
@@ -23,7 +31,10 @@ export class CheckstockController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateCheckstockDto: UpdateCheckstockDto) {
+  update(
+    @Param('id') id: string,
+    @Body() updateCheckstockDto: UpdateCheckstockDto,
+  ) {
     return this.checkstockService.update(+id, updateCheckstockDto);
   }
 
