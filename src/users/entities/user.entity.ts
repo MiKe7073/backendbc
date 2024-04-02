@@ -46,13 +46,8 @@ export class User {
   @UpdateDateColumn()
   updated: Date;
 
-  @OneToOne(() => Employee)
-  @JoinColumn()
-  employee: Employee;
-
   @ManyToOne(() => Role, (role) => role.users)
   role: Role;
-
   @OneToMany(() => Order, (order) => order.user)
   orders: Order[];
 
