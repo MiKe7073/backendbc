@@ -55,7 +55,7 @@ export class AttendanceService {
     //   defaultClockOutTime.setHours(0, 0, 0, 0);
     //   attendance.clockOut = defaultClockOutTime.toLocaleTimeString();
     // }
-    attendance.clockOut = '00:00:00'
+    attendance.clockOut = '00:00:00';
     attendance.workedTime = +createAttendanceDto.workedTime || 0;
 
     return this.attendanceRepository.save(attendance);
