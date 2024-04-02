@@ -6,7 +6,7 @@ import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { BuystockorderItem } from './entities/buystock-orderitem.entity';
 import { User } from 'src/users/entities/user.entity';
-import { BuyStock } from 'src/buystocks/entities/buyStock.entity';
+import { Stock } from 'src/stocks/entities/stock.entity';
 
 @Injectable()
 export class BuystockOrdersService {
@@ -16,8 +16,8 @@ export class BuystockOrdersService {
     @InjectRepository(BuystockorderItem)
     private buystockorderItemsRepository: Repository<BuystockorderItem>,
     @InjectRepository(User) private usersRepository: Repository<User>,
-    @InjectRepository(BuyStock)
-    private buystocksRepository: Repository<BuyStock>,
+    @InjectRepository(Stock)
+    private buystocksRepository: Repository<Stock>,
   ) {}
   async create(createBuystockOrderDto: CreateBuystockOrderDto) {
     const buystockOrder = new Buystockorder();
@@ -30,11 +30,11 @@ export class BuystockOrdersService {
     buystockOrder.buystockorderItems = [];
     for (const oi of createBuystockOrderDto.buystockOrderItems) {
       const buystockOrderItem = new BuystockorderItem();
-      buystockOrderItem.buystock = await this.buystocksRepository.findOneBy({
+      buystockOrderItem.stock = await this.buystocksRepository.findOneBy({
         id: oi.productId,
       });
-      buystockOrderItem.name = buystockOrderItem.buystock.name;
-      buystockOrderItem.price = buystockOrderItem.buystock.price;
+      buystockOrderItem.name = buystockOrderItem.stock.name;
+      buystockOrderItem.price = buystockOrderItem.stock.price;
       buystockOrderItem.qty = oi.qty;
       buystockOrderItem.total = buystockOrderItem.price * buystockOrderItem.qty;
       await this.buystockorderItemsRepository.save(buystockOrderItem);

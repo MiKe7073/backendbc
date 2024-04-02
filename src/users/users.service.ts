@@ -19,7 +19,7 @@ export class UsersService {
     user.password = createUserDto.password;
     user.name = createUserDto.name;
     user.gender = createUserDto.gender;
-    user.roles = JSON.parse(createUserDto.roles);
+    user.role = JSON.parse(createUserDto.roles);
     if (createUserDto.image && createUserDto.image !== '') {
       user.image = createUserDto.image;
     }
@@ -27,18 +27,21 @@ export class UsersService {
   }
 
   findAll() {
-    return this.usersRepository.find({ relations: { roles: true } });
+    return this.usersRepository.find({ relations: { role: true } });
   }
 
   findOne(id: number) {
     return this.usersRepository.findOne({
       where: { id },
-      relations: { roles: true },
+      relations: { role: true },
     });
   }
 
   findOneByEmail(email: string) {
-    return this.usersRepository.findOneOrFail({ where: { email } });
+    return this.usersRepository.findOneOrFail({
+      where: { email },
+      relations: { role: true },
+    });
   }
 
   async update(id: number, updateUserDto: UpdateUserDto) {
@@ -47,14 +50,14 @@ export class UsersService {
     user.password = updateUserDto.password;
     user.name = updateUserDto.name;
     user.gender = updateUserDto.gender;
-    user.roles = JSON.parse(updateUserDto.roles);
+    user.role = JSON.parse(updateUserDto.roles);
     if (updateUserDto.image && updateUserDto.image !== '') {
       user.image = updateUserDto.image;
     }
 
     const updateUser = await this.usersRepository.findOneOrFail({
       where: { id },
-      relations: { roles: true },
+      relations: { role: true },
     });
 
     updateUser.email = user.email;
@@ -63,26 +66,10 @@ export class UsersService {
     updateUser.gender = user.gender;
     updateUser.image = user.image;
 
-    for (const r of user.roles) {
-      const searchRole = updateUser.roles.find((role) => role.id === r.id);
-      if (!searchRole) {
-        const newRole = await this.rolesRepository.findOneBy({ id: r.id });
-        updateUser.roles.push(newRole);
-      }
-    }
-
-    for (let i = 0; i < updateUser.roles.length; i++) {
-      const index = user.roles.findIndex(
-        (role) => role.id === updateUser.roles[i].id,
-      );
-      if (index < 0) {
-        updateUser.roles.splice(i, 1);
-      }
-    }
     await this.usersRepository.save(updateUser);
     const result = await this.usersRepository.findOne({
       where: { id },
-      relations: { roles: true },
+      relations: { role: true },
     });
     return result;
   }

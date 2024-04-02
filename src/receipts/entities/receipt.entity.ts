@@ -1,4 +1,3 @@
-import { User } from 'src/users/entities/user.entity';
 import {
   Column,
   CreateDateColumn,
@@ -14,6 +13,7 @@ import { ReceiptItem } from './receiptItem.entity';
 import { Member } from 'src/members/entities/member.entity';
 import { Branch } from 'src/branch/entities/branch.entity';
 import { Promotion } from 'src/promotions/entities/promotion.entity';
+import { User } from 'src/users/entities/user.entity';
 
 @Entity()
 export class Receipt {

@@ -18,10 +18,18 @@ export class Attendance {
   @Column({ type: 'date' })
   date: Date;
 
-  @Column({ type: 'datetime', nullable: true })
+  @Column({
+    type: 'datetime',
+    default: () => "datetime('now', 'localtime')",
+    nullable: true,
+  })
   clockIn: Date;
 
-  @Column({ type: 'datetime', nullable: true })
+  @Column({
+    type: 'datetime',
+    default: () => "datetime('now', 'localtime')",
+    nullable: true,
+  })
   clockOut: Date;
 
   @Column({ default: 0 })

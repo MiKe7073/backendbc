@@ -14,6 +14,7 @@ export class StocksService {
   create(createStockDto: CreateStockDto) {
     const stock = new Stock();
     stock.name = createStockDto.name;
+    stock.price = parseInt(createStockDto.price);
     stock.min = parseInt(createStockDto.min);
     stock.balance = parseInt(createStockDto.balance);
     stock.unit = createStockDto.unit;
@@ -42,6 +43,7 @@ export class StocksService {
       where: { id },
     });
     stock.name = updateStockDto.name;
+    stock.price = parseFloat(updateStockDto.min);
     stock.min = parseFloat(updateStockDto.min);
     stock.balance = parseFloat(updateStockDto.balance);
     stock.unit = updateStockDto.unit;
