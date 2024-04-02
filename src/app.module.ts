@@ -27,7 +27,6 @@ import { RolesModule } from './roles/roles.module';
 import { TypesModule } from './types/types.module';
 import { AuthModule } from './auth/auth.module';
 import { OrdersModule } from './orders/orders.module';
-
 import { BuystockOrdersModule } from './buystock-orders/buystock-orders.module';
 import { Buystockorder } from './buystock-orders/entities/buystock-order.entity';
 import { BuystockorderItem } from './buystock-orders/entities/buystock-orderitem.entity';
