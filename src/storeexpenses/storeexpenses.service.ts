@@ -17,32 +17,40 @@ export class StoreexpensesService {
     storeexpenses.status = createStoreexpenseDto.status;
     storeexpenses.total = createStoreexpenseDto.total;
     storeexpenses.due_date = createStoreexpenseDto.due_date;
+    storeexpenses.branch = JSON.parse(createStoreexpenseDto.branch);
+    storeexpenses.employee = JSON.parse(createStoreexpenseDto.employee);
     return this.storeexpensesRepository.save(storeexpenses);
   }
 
   findAll() {
-    return this.storeexpensesRepository.find();
+    return this.storeexpensesRepository.find({
+      relations: { branch: true, employee: true },
+    });
   }
 
   findOne(id: number) {
     return this.storeexpensesRepository.findOne({
       where: { id },
+      relations: { employee: true, branch: true },
     });
   }
 
   async update(id: number, updateStoreexpenseDto: UpdateStoreexpenseDto) {
     const storeexpenses = await this.storeexpensesRepository.findOneOrFail({
       where: { id },
+      relations: { employee: true, branch: true },
     });
 
     storeexpenses.type = updateStoreexpenseDto.type;
     storeexpenses.status = updateStoreexpenseDto.status;
     storeexpenses.total = updateStoreexpenseDto.total;
     storeexpenses.due_date = updateStoreexpenseDto.due_date;
-
+    storeexpenses.branch = JSON.parse(updateStoreexpenseDto.branch);
+    storeexpenses.employee = JSON.parse(updateStoreexpenseDto.employee);
     this.storeexpensesRepository.save(storeexpenses);
     const updateStoreexpense = await this.storeexpensesRepository.findOne({
       where: { id },
+      relations: { employee: true, branch: true },
     });
 
     return updateStoreexpense;

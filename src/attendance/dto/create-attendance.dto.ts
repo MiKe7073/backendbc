@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 // create-attendance.dto.ts
 import { IsString } from 'class-validator';
 
@@ -10,6 +11,10 @@ export class CreateAttendanceDto {
 
   @IsString()
   clockIn?: string;
-  clockOut?: string;
-  workedTime?: string;
+
+  @IsString()
+  clockOut: string;
+
+  @IsString()
+  workedTime: string;
 }
