@@ -1,6 +1,7 @@
 import { Attendance } from 'src/attendance/entities/attendance.entity';
 import { Branch } from 'src/branch/entities/branch.entity';
 import { Status } from 'src/status/entities/status.entity';
+import { StoreExpenses } from 'src/storeexpenses/entities/storeexpense.entity';
 import {
   Column,
   Entity,
@@ -42,4 +43,7 @@ export class Employee {
 
   @OneToMany(() => Attendance, (attendance) => attendance.employee)
   attendances: Attendance[];
+
+  @OneToMany(() => StoreExpenses, (storeexpense) => storeexpense.employee)
+  storeexpense: StoreExpenses[];
 }
