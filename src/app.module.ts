@@ -44,6 +44,7 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
 import { UsestockOrdersModule } from './usestock-orders/usestock-orders.module';
 import { Usestockorder } from './usestock-orders/entities/usestock-order.entity';
 import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem.entity';
+import { CheckstockModule } from './checkstock/checkstock.module';
 
 @Module({
   imports: [
@@ -131,6 +132,7 @@ import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem
     ReceiptsModule,
     StoreexpensesModule,
     UsestockOrdersModule,
+    CheckstockModule,
   ],
   controllers: [AppController],
   providers: [AppService],
