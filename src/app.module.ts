@@ -27,7 +27,6 @@ import { RolesModule } from './roles/roles.module';
 import { TypesModule } from './types/types.module';
 import { AuthModule } from './auth/auth.module';
 import { OrdersModule } from './orders/orders.module';
-
 import { BuystockOrdersModule } from './buystock-orders/buystock-orders.module';
 import { Buystockorder } from './buystock-orders/entities/buystock-order.entity';
 import { BuystockorderItem } from './buystock-orders/entities/buystock-orderitem.entity';
@@ -48,42 +47,13 @@ import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem
 
 @Module({
   imports: [
-    // TypeOrmModule.forRoot({
-    //   type: 'mysql',
-    //   host: 'localhost',
-    //   port: 3306,
-    //   username: 'webpro',
-    //   password: 'Pass@1234',
-    //   database: 'webpro',
-    //   entities: [
-    //     Attendance,
-    //     User,
-    //     Role,
-    //     OrderItem,
-    //     Type,
-    //     Product,
-    //     Branch,
-    //     Stock,
-    //     Buystockorder,
-    //     BuystockorderItem,
-    //     Member,
-    //     Order,
-    //     Employee,
-    //     Promotion,
-    //     PromotionItem,
-    //     Attendance,
-    //     Status,
-    //     Receipt,
-    //     ReceiptItem,
-    //     StoreExpenses,
-    //     Usestockorder,
-    //     UsestockorderItem,
-    //   ],
-    //   synchronize: true,
-    // }),
     TypeOrmModule.forRoot({
-      type: 'sqlite',
-      database: 'mydb.sqlite',
+      type: 'mysql',
+      host: 'angsila.informatics.buu.ac.th',
+      port: 3306,
+      username: 'cscamp06',
+      password: 'YKnkRv4WBB',
+      database: 'cscamp06',
       entities: [
         Attendance,
         User,
@@ -110,6 +80,35 @@ import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem
       ],
       synchronize: true,
     }),
+    // TypeOrmModule.forRoot({
+    //   type: 'sqlite',
+    //   database: 'mydb.sqlite',
+    //   entities: [
+    //     Attendance,
+    //     User,
+    //     Role,
+    //     OrderItem,
+    //     Type,
+    //     Product,
+    //     Branch,
+    //     Stock,
+    //     Buystockorder,
+    //     BuystockorderItem,
+    //     Member,
+    //     Order,
+    //     Employee,
+    //     Promotion,
+    //     PromotionItem,
+    //     Attendance,
+    //     Status,
+    //     Receipt,
+    //     ReceiptItem,
+    //     StoreExpenses,
+    //     Usestockorder,
+    //     UsestockorderItem,
+    //   ],
+    //   synchronize: true,
+    // }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'public'),
     }),
