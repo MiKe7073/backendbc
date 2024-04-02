@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -49,8 +50,12 @@ import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem
 @Module({
   imports: [
     TypeOrmModule.forRoot({
-      type: 'sqlite',
-      database: 'mydb.sqlite',
+      type: 'mysql',
+      host: 'angsila.informatics.buu.ac.th',
+      port: 3306,
+      username: 'cscamp06',
+      password: 'YKnkRv4WBB',
+      database: 'cscamp06',
       entities: [
         Attendance,
         User,

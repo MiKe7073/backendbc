@@ -13,7 +13,7 @@ export class ReceiptsService {
     private receiptsRepository: Repository<Receipt>,
     @InjectRepository(ReceiptItem)
     private receiptItemsRepository: Repository<ReceiptItem>,
-  ) {}
+  ) { }
 
   async create(createReceiptDto: CreateReceiptDto) {
     console.log(createReceiptDto);
@@ -25,7 +25,6 @@ export class ReceiptsService {
 
     return this.receiptsRepository.save(createReceiptDto);
   }
-
   findAll() {
     return this.receiptsRepository.find({
       relations: {
@@ -35,6 +34,10 @@ export class ReceiptsService {
         promotions: true,
       },
     });
+  }
+  async findAllsp() {
+    const results = await this.receiptsRepository.query('CALL getBestSeller()');
+    return results[0];
   }
 
   findOne(id: number) {

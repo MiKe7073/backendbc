@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -13,7 +14,7 @@ export class AttendanceService {
     private readonly attendanceRepository: Repository<Attendance>,
     @InjectRepository(Employee)
     private readonly employeeRepository: Repository<Employee>,
-  ) {}
+  ) { }
 
   findAll() {
     return this.attendanceRepository.find();
@@ -48,6 +49,7 @@ export class AttendanceService {
     // Save attendance
     return await this.attendanceRepository.save(attendance);
   }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async updateAttendance(id: number, updateAttendanceDto: UpdateAttendanceDto) {
     const attendance = await this.attendanceRepository.findOne({
       where: { id },
