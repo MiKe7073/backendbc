@@ -5,6 +5,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Checkstock } from './entities/checkstock.entity';
 import { Repository } from 'typeorm';
 import { Checkstockitem } from './entities/checkstockitem';
+import { Stock } from 'src/stocks/entities/stock.entity';
 
 @Injectable()
 export class CheckstockService {
@@ -13,6 +14,8 @@ export class CheckstockService {
     private checkstocksRepository: Repository<Checkstock>,
     @InjectRepository(Checkstockitem)
     private checkstockItemsRepository: Repository<Checkstockitem>,
+    @InjectRepository(Stock)
+    private buystocksRepository: Repository<Stock>,
   ) {}
   async create(createCheckstockDto: CreateCheckstockDto) {
     const checkstock = new Checkstock();
@@ -20,9 +23,9 @@ export class CheckstockService {
     checkstock.checkstockitems = [];
     for (const oi of createCheckstockDto.Checkstockitem) {
       const checkstockItem = new Checkstockitem();
-      // checkstockItem.stock = await this.checkstocksRepository.findOneBy({
-      //   id: oi.stockId,
-      // });
+      checkstockItem.stock = await this.buystocksRepository.findOneBy({
+        id: oi.stockId,
+      });
       checkstockItem.name = checkstockItem.stock.name;
       checkstockItem.min = checkstockItem.stock.min;
       checkstockItem.balance = checkstockItem.stock.balance;
@@ -55,7 +58,7 @@ export class CheckstockService {
     //   await this.checkstockItemsRepository.save(checkstockItem);
     // }
 
-    //  this.checkstocksRepository.save(updateCheckstockDto);
+    // this.checkstocksRepository.save(updateCheckstockDto);
     return `This action updates a #${id} order`;
   }
 
