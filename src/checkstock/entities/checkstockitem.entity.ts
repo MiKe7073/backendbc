@@ -1,11 +1,4 @@
-import {
-  Column,
-  CreateDateColumn,
-  Entity,
-  ManyToOne,
-  PrimaryGeneratedColumn,
-  UpdateDateColumn,
-} from 'typeorm';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Checkstock } from './checkstock.entity';
 import { Stock } from 'src/stocks/entities/stock.entity';
 
@@ -24,16 +17,10 @@ export class CheckstockItem {
   balance: number;
 
   @Column()
-  unit: number;
+  unit: string;
 
   @Column()
   status: string;
-
-  @CreateDateColumn()
-  created: Date;
-
-  @UpdateDateColumn()
-  updated: Date;
 
   @ManyToOne(
     () => Checkstock,
