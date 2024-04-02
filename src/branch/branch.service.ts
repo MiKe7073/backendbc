@@ -29,6 +29,8 @@ export class BranchService {
     return this.branchsRepository.findOneBy({ id: id });
   }
 
+ 
+
   async update(id: number, updateBranchDto: UpdateBranchDto) {
     const branch = await this.branchsRepository.findOneOrFail({
       where: { id },
