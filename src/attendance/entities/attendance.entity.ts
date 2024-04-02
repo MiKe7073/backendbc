@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { Employee } from 'src/employees/entities/employee.entity';
 import {
   Column,
@@ -18,19 +19,11 @@ export class Attendance {
   @Column({ type: 'date' })
   date: Date;
 
-  @Column({
-    type: 'datetime',
-    default: () => "datetime('now', 'localtime')",
-    nullable: true,
-  })
-  clockIn: Date;
+  @Column()
+  clockIn: string;
 
-  @Column({
-    type: 'datetime',
-    default: () => "datetime('now', 'localtime')",
-    nullable: true,
-  })
-  clockOut: Date;
+  @Column()
+  clockOut: string;
 
   @Column({ default: 0 })
   workedTime: number;
