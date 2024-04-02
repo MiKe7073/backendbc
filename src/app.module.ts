@@ -45,12 +45,18 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
 import { UsestockOrdersModule } from './usestock-orders/usestock-orders.module';
 import { Usestockorder } from './usestock-orders/entities/usestock-order.entity';
 import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem.entity';
+import { Salary } from './salaries/entities/salary.entity';
+import { SalariesModule } from './salaries/salaries.module';
 
 @Module({
   imports: [
     TypeOrmModule.forRoot({
-      type: 'sqlite',
-      database: 'mydb.sqlite',
+      type: 'mysql',
+      host: 'angsila.informatics.buu.ac.th',
+      port: 3306,
+      username: 'cscamp06',
+      password: 'YKnkRv4WBB',
+      database: 'cscamp06',
       entities: [
         Attendance,
         User,
@@ -65,6 +71,7 @@ import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem
         Member,
         Order,
         Employee,
+        Salary,
         Promotion,
         PromotionItem,
         Attendance,
@@ -94,6 +101,7 @@ import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem
     AuthModule,
     BuystockOrdersModule,
     EmployeesModule,
+    SalariesModule,
     StatusModule,
     AttendanceModule,
     ReceiptsModule,
