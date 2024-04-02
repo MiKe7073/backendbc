@@ -45,8 +45,12 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
 @Module({
   imports: [
     TypeOrmModule.forRoot({
-      type: 'sqlite',
-      database: 'mydb.sqlite',
+      type: 'mysql',
+      host: 'localhost',
+      port: 3306,
+      username: 'webpro',
+      password: 'Pass@1234',
+      database: 'webpro',
       entities: [
         User,
         Role,

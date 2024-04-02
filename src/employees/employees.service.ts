@@ -3,7 +3,6 @@ import { CreateEmployeeDto } from './dto/create-employee.dto';
 import { Employee } from './entities/employee.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Status } from 'src/status/entities/status.entity';
 import { UpdateEmployeeDto } from './dto/update-employee.dto';
 
 @Injectable()
@@ -11,7 +10,6 @@ export class EmployeesService {
   constructor(
     @InjectRepository(Employee)
     private employeeRepository: Repository<Employee>,
-    @InjectRepository(Status) private statusRepository: Repository<Status>,
   ) {}
 
   create(createEmployeeDto: CreateEmployeeDto) {
@@ -39,7 +37,9 @@ export class EmployeesService {
   }
 
   async update(id: number, updateEmployeeDto: UpdateEmployeeDto) {
-    const employee = new Employee();
+    const employee = await this.employeeRepository.findOneOrFail({
+      where: { id },
+    });
     employee.name = updateEmployeeDto.name;
     employee.tel = updateEmployeeDto.tel;
     employee.salary = parseInt(updateEmployeeDto.salary);
@@ -48,19 +48,7 @@ export class EmployeesService {
     if (updateEmployeeDto.image && updateEmployeeDto.image !== '') {
       employee.image = updateEmployeeDto.image;
     }
-
-    const updateEmployee = await this.employeeRepository.findOneOrFail({
-      where: { id },
-      relations: { status: true },
-    });
-
-    updateEmployee.name = employee.name;
-    updateEmployee.tel = employee.tel;
-    updateEmployee.name = employee.name;
-    updateEmployee.salary = employee.salary;
-    updateEmployee.dateIn = employee.dateIn;
-    updateEmployee.image = employee.image;
-    await this.employeeRepository.save(updateEmployee);
+    this.employeeRepository.save(employee);
     const result = await this.employeeRepository.findOne({
       where: { id },
       relations: { status: true },
