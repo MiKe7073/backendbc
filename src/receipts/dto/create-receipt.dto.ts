@@ -17,7 +17,7 @@ export class CreateReceiptDto {
 
   receivedAmount: number;
 
-  change: number;
+  cashBack: number;
 
   paymentType: string;
 

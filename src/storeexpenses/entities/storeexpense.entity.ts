@@ -1,4 +1,12 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Branch } from 'src/branch/entities/branch.entity';
+import { Employee } from 'src/employees/entities/employee.entity';
+import {
+  Column,
+  Entity,
+  JoinTable,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity()
 export class StoreExpenses {
@@ -16,4 +24,12 @@ export class StoreExpenses {
 
   @Column()
   due_date: string;
+
+  @ManyToOne(() => Branch, (branch) => branch.storeexpense)
+  @JoinTable()
+  branch: Branch[];
+
+  @ManyToOne(() => Employee, (employee) => employee.storeexpense)
+  @JoinTable()
+  employee: Employee[];
 }

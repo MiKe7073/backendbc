@@ -1,4 +1,5 @@
 import { Buystockorder } from 'src/buystock-orders/entities/buystock-order.entity';
+import { Employee } from 'src/employees/entities/employee.entity';
 import { Order } from 'src/orders/entities/order.entity';
 import { Receipt } from 'src/receipts/entities/receipt.entity';
 import { Role } from 'src/roles/entities/role.entity';
@@ -11,6 +12,8 @@ import {
   UpdateDateColumn,
   OneToMany,
   ManyToOne,
+  OneToOne,
+  JoinColumn,
 } from 'typeorm';
 
 @Entity()
@@ -45,7 +48,6 @@ export class User {
 
   @ManyToOne(() => Role, (role) => role.users)
   role: Role;
-
   @OneToMany(() => Order, (order) => order.user)
   orders: Order[];
 
