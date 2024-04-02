@@ -28,10 +28,8 @@ import { TypesModule } from './types/types.module';
 import { AuthModule } from './auth/auth.module';
 import { OrdersModule } from './orders/orders.module';
 
-import { BuyStocksModule } from './buystocks/buyStocks.module';
 import { BuystockOrdersModule } from './buystock-orders/buystock-orders.module';
 import { Buystockorder } from './buystock-orders/entities/buystock-order.entity';
-import { BuyStock } from './buystocks/entities/buyStock.entity';
 import { BuystockorderItem } from './buystock-orders/entities/buystock-orderitem.entity';
 import { EmployeesModule } from './employees/employees.module';
 import { StatusModule } from './status/status.module';
@@ -39,8 +37,14 @@ import { AttendanceModule } from './attendance/attendance.module';
 import { Employee } from './employees/entities/employee.entity';
 import { Attendance } from './attendance/entities/attendance.entity';
 import { Status } from './status/entities/status.entity';
+import { ReceiptsModule } from './receipts/receipts.module';
+import { Receipt } from './receipts/entities/receipt.entity';
+import { ReceiptItem } from './receipts/entities/receiptItem.entity';
 import { StoreexpensesModule } from './storeexpenses/storeexpenses.module';
 import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
+import { UsestockOrdersModule } from './usestock-orders/usestock-orders.module';
+import { Usestockorder } from './usestock-orders/entities/usestock-order.entity';
+import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem.entity';
 
 @Module({
   imports: [
@@ -52,6 +56,7 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
       password: 'Pass@1234',
       database: 'webpro',
       entities: [
+        Attendance,
         User,
         Role,
         OrderItem,
@@ -59,7 +64,6 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
         Product,
         Branch,
         Stock,
-        BuyStock,
         Buystockorder,
         BuystockorderItem,
         Member,
@@ -69,13 +73,18 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
         PromotionItem,
         Attendance,
         Status,
+        Receipt,
+        ReceiptItem,
         StoreExpenses,
+        Usestockorder,
+        UsestockorderItem,
       ],
       synchronize: true,
     }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'public'),
     }),
+    AttendanceModule,
     RolesModule,
     TypesModule,
     ProductsModule,
@@ -85,14 +94,15 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
     BranchModule,
     StocksModule,
     PromotionsModule,
-    BuyStocksModule,
     OrdersModule,
     AuthModule,
     BuystockOrdersModule,
     EmployeesModule,
     StatusModule,
     AttendanceModule,
+    ReceiptsModule,
     StoreexpensesModule,
+    UsestockOrdersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
