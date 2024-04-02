@@ -3,6 +3,6 @@ export class CreateEmployeeDto {
   tel: string;
   salary: string;
   dateIn: string;
-  image?: string;
+  image: string;
   status: string;
 }

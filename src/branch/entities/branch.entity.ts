@@ -1,3 +1,4 @@
+import { Employee } from 'src/employees/entities/employee.entity';
 import { Receipt } from 'src/receipts/entities/receipt.entity';
 import { Stock } from 'src/stocks/entities/stock.entity';
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
@@ -26,4 +27,9 @@ export class Branch {
     onDelete: 'CASCADE',
   })
   receipts: Receipt[];
+
+  @OneToMany(() => Employee, (employee) => employee.branch, {
+    onDelete: 'CASCADE',
+  })
+  employees: Employee[];
 }

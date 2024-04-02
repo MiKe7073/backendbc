@@ -20,7 +20,7 @@ export class Stock {
   @Column({ default: 'noimage.jpg' })
   image: string;
 
-  @Column()
+  @Column({ default: 0 })
   price: number;
 
   @Column()

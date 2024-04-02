@@ -1,4 +1,5 @@
 import { Attendance } from 'src/attendance/entities/attendance.entity';
+import { Branch } from 'src/branch/entities/branch.entity';
 import { Status } from 'src/status/entities/status.entity';
 import {
   Column,
@@ -27,13 +28,17 @@ export class Employee {
   dateIn: string;
 
   @Column({
-    default: 'No_Img.png',
+    default: 'noimage.jpg',
   })
   image: string;
 
   @ManyToOne(() => Status, (status) => status.employees)
   @JoinTable()
   status: Status[];
+
+  @ManyToOne(() => Branch, (branch) => branch.employees)
+  @JoinTable()
+  branch: Branch[];
 
   @OneToMany(() => Attendance, (attendance) => attendance.employee)
   attendances: Attendance[];

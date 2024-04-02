@@ -27,7 +27,6 @@ import { RolesModule } from './roles/roles.module';
 import { TypesModule } from './types/types.module';
 import { AuthModule } from './auth/auth.module';
 import { OrdersModule } from './orders/orders.module';
-
 import { BuystockOrdersModule } from './buystock-orders/buystock-orders.module';
 import { Buystockorder } from './buystock-orders/entities/buystock-order.entity';
 import { BuystockorderItem } from './buystock-orders/entities/buystock-orderitem.entity';
@@ -84,6 +83,35 @@ import { SalariesModule } from './salaries/salaries.module';
       ],
       synchronize: true,
     }),
+    // TypeOrmModule.forRoot({
+    //   type: 'sqlite',
+    //   database: 'mydb.sqlite',
+    //   entities: [
+    //     Attendance,
+    //     User,
+    //     Role,
+    //     OrderItem,
+    //     Type,
+    //     Product,
+    //     Branch,
+    //     Stock,
+    //     Buystockorder,
+    //     BuystockorderItem,
+    //     Member,
+    //     Order,
+    //     Employee,
+    //     Promotion,
+    //     PromotionItem,
+    //     Attendance,
+    //     Status,
+    //     Receipt,
+    //     ReceiptItem,
+    //     StoreExpenses,
+    //     Usestockorder,
+    //     UsestockorderItem,
+    //   ],
+    //   synchronize: true,
+    // }),
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'public'),
     }),
