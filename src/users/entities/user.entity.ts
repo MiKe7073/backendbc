@@ -52,6 +52,7 @@ export class User {
 
   @ManyToOne(() => Role, (role) => role.users)
   role: Role;
+  
   @OneToMany(() => Order, (order) => order.user)
   orders: Order[];
 
