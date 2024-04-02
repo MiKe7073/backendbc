@@ -45,7 +45,7 @@ export class Receipt {
   receivedAmount: number;
 
   @Column()
-  change: number;
+  cashBack: number;
 
   @Column()
   paymentType: string;

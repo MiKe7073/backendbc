@@ -21,10 +21,10 @@ export class Promotion {
   @Column()
   name: string;
 
-  @Column({ type: 'date' })
+  @Column()
   startdate: string;
 
-  @Column({ type: 'date' })
+  @Column()
   enddate: string;
 
   @CreateDateColumn()
