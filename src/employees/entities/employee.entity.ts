@@ -46,4 +46,7 @@ export class Employee {
 
   @OneToMany(() => StoreExpenses, (storeexpense) => storeexpense.employee)
   storeexpense: StoreExpenses[];
+
+  // @OneToMany(() => Salary, (salary) => salary.employee)
+  // salaries: Salary[];
 }

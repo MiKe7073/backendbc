@@ -50,6 +50,8 @@ import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem
 import { Checkstock } from './checkstock/entities/checkstock.entity';
 import { CheckstockItem } from './checkstock/entities/checkstockitem.entity';
 import { CheckstocksModule } from './checkstock/checkstock.module';
+import { Salary } from './salaries/entities/salary.entity';
+import { SalariesModule } from './salaries/salaries.module';
 
 @Module({
   imports: [
@@ -74,6 +76,7 @@ import { CheckstocksModule } from './checkstock/checkstock.module';
         Member,
         Order,
         Employee,
+        Salary,
         Promotion,
         PromotionItem,
         Attendance,
@@ -134,6 +137,7 @@ import { CheckstocksModule } from './checkstock/checkstock.module';
     AuthModule,
     BuystockOrdersModule,
     EmployeesModule,
+    SalariesModule,
     StatusModule,
     AttendanceModule,
     ReceiptsModule,
