@@ -18,3 +18,8 @@ export class CreateStockDto {
 
   branch: string;
 }
+
+export class CreateReportDto {
+  status: string;
+  unit: number;
+}

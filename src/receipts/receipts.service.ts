@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { Injectable } from '@nestjs/common';
 import { CreateReceiptDto } from './dto/create-receipt.dto';
 import { UpdateReceiptDto } from './dto/update-receipt.dto';
@@ -39,6 +40,13 @@ export class ReceiptsService {
     const results = await this.receiptsRepository.query('CALL getBestSeller()');
     return results[0];
   }
+
+  // async findAllspp(a: string, b: string) {
+  //   const results = await this.receiptsRepository.query(
+  //     `CALL getBestSeller('${a}','${b}')`,
+  //   );
+  //   return results[0];
+  // }
 
   findOne(id: number) {
     return this.receiptsRepository.findOneOrFail({
