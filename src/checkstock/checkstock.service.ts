@@ -1,0 +1,60 @@
+import { Injectable } from '@nestjs/common';
+import { CreateCheckstockDto } from './dto/create-checkstock.dto';
+import { UpdateCheckstockDto } from './dto/update-checkstock.dto';
+import { Checkstock } from './entities/checkstock.entity';
+import { Repository } from 'typeorm';
+import { InjectRepository } from '@nestjs/typeorm';
+import { CheckstockItem } from './entities/checkstockitem.entity';
+import { Stock } from 'src/stocks/entities/stock.entity';
+
+@Injectable()
+export class CheckstocksService {
+  constructor(
+    @InjectRepository(Checkstock)
+    private checkstockRepository: Repository<Checkstock>,
+    @InjectRepository(CheckstockItem)
+    private checkstockItemsRepository: Repository<CheckstockItem>,
+    @InjectRepository(Stock)
+    private checkstocksRepository: Repository<Stock>,
+  ) {}
+  async create(createCheckstockDto: CreateCheckstockDto) {
+    const checkstock = new Checkstock();
+    checkstock.checkstockItems = [];
+    for (const oi of createCheckstockDto.checkstockItems) {
+      const checkstockItem = new CheckstockItem();
+      checkstockItem.stock = await this.checkstocksRepository.findOneBy({
+        id: oi.stockId,
+      });
+      checkstockItem.name = checkstockItem.stock.name;
+      await this.checkstockItemsRepository.save(checkstockItem);
+      checkstock.checkstockItems.push(checkstockItem);
+    }
+    return this.checkstockRepository.save(checkstock);
+  }
+
+  findAll() {
+    return this.checkstockRepository.find({
+      relations: { checkstockItems: true },
+    });
+  }
+
+  findOne(id: number) {
+    return this.checkstockRepository.findOneOrFail({
+      where: { id },
+      relations: { checkstockItems: true },
+    });
+  }
+
+  update(id: number, UpdateCheckstockDto: UpdateCheckstockDto) {
+    return `This action updates a #${id} `;
+  }
+
+  async remove(id: number) {
+    const deleteOrder = await this.checkstockRepository.findOneOrFail({
+      where: { id },
+    });
+    await this.checkstockRepository.remove(deleteOrder);
+
+    return deleteOrder;
+  }
+}
