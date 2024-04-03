@@ -15,17 +15,17 @@ export class SalariesService {
     @InjectRepository(Salary) private salariesRepository: Repository<Salary>,
     // @InjectRepository(Employee) private employeesRepository: Repository<Employee>
   ) {}
-  create(createSalaryDto: CreateSalaryDto) {
+  create(createSalaryDto: CreateSalaryDto): Promise<Salary> {
     return this.salariesRepository.save(createSalaryDto);
   }
 
-  findAll() {
+  findAll(): Promise<Salary[]> {
     return this.salariesRepository
-      .find
+      .find(
       // {relations: {
       //   employees:true,
       // },}
-      ();
+      );
   }
 
   findOne(id: number) {
@@ -55,7 +55,6 @@ export class SalariesService {
     const deleteSalary = await this.salariesRepository.findOneOrFail({
       where: { id },
     });
-    await this.salariesRepository.remove(deleteSalary);
-    return deleteSalary;
+    return await this.salariesRepository.remove(deleteSalary);
   }
 }

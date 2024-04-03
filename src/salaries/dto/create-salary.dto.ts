@@ -1,16 +1,22 @@
 /* eslint-disable prettier/prettier */
-import { IsNotEmpty, Length } from 'class-validator';
+import { IsNotEmpty} from 'class-validator';
 import { Entity } from 'typeorm';
 @Entity()
 export class CreateSalaryDto {
   @IsNotEmpty()
-  date: string;
+  payment_date: Date;
 
   @IsNotEmpty()
   empId: number;
 
   @IsNotEmpty()
   name: string;
+
+  @IsNotEmpty()
+  type: string;
+
+  @IsNotEmpty()
+  period: string;
 
   @IsNotEmpty()
   pay: number;

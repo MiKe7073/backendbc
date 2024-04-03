@@ -9,6 +9,5 @@ import { Salary } from './entities/salary.entity';
   imports: [TypeOrmModule.forFeature([Salary])],
   controllers: [SalariesController],
   providers: [SalariesService],
-  exports: [SalariesService],
 })
 export class SalariesModule {}

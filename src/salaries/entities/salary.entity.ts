@@ -4,39 +4,41 @@ import { Employee } from 'src/employees/entities/employee.entity';
 import {
   Column,
   CreateDateColumn,
+  Entity,
+  JoinColumn,
   ManyToOne,
-  OneToMany,
-  PrimaryGeneratedColumn,
+  PrimaryGeneratedColumn
 } from 'typeorm';
+
+@Entity()
 export class Salary {
   @PrimaryGeneratedColumn()
   id: number;
 
   @Column()
-  empId: number;
+  pay_date: Date;
+
+  @Column()
+  emp_id: number;
   // empId: employee.id;
 
   @Column()
-  name: string;
+  emp_name: string;
   // name: employee.name;
+
+  @Column()
+  type: string;
+
+  @Column()
+  pay_period: string;
 
   @Column()
   pay: number;
 
   @Column()
-  date: string;
+  work_hour: number;
 
-  @Column()
-  workHour: number;
-
-  // @Column()
   // @ManyToOne(() => Employee, (employee) => employee.salaries)
-  // employee: Employee
-
-  // @Column()
-  // @OneToMany(() => Salary, (salary) => salary.employee)
-  // salaries: Salary[]
-
-  @CreateDateColumn()
-  created: Date;
+  // @JoinColumn()
+  // employee: Employee;
 }
