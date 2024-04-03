@@ -33,6 +33,12 @@ export class UsestockOrdersService {
       usestockOrderItem.stock = await this.usestocksRepository.findOneBy({
         id: oi.productId,
       });
+      const stock = usestockOrderItem.stock; //
+      if (stock.balance - oi.qty >= 0) {
+        stock.balance = stock.balance - oi.qty;
+      } else {
+        stock.balance = 0;
+      }
       usestockOrderItem.name = usestockOrderItem.stock.name;
       usestockOrderItem.price = usestockOrderItem.stock.price;
       usestockOrderItem.qty = oi.qty;
@@ -41,6 +47,7 @@ export class UsestockOrdersService {
       usestockOrder.usestockorderItems.push(usestockOrderItem);
       usestockOrder.total += usestockOrderItem.total;
       usestockOrder.qty += usestockOrderItem.qty;
+      this.usestocksRepository.save(stock); //
     }
     return this.usestockordersRepository.save(usestockOrder);
   }
