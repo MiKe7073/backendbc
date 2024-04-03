@@ -81,6 +81,29 @@ export class EmployeesService {
 
     return results[0];
   }
+  async findAllsppp(
+    name: string,
+    salary: string,
+    dateIn: string,
+    status: string,
+    branch: string,
+  ) {
+    const callQueryString = `
+      CALL LoopEmployCount('${name}', '${salary}', '${dateIn}', '${status}', '${branch}');
+    `;
+
+    console.log(callQueryString);
+
+
+    // Execute CALL statement
+    await this.employeeRepository.query(callQueryString);
+
+    // Execute SELECT statement
+    const results = await this.employeeRepository.query(callQueryString);
+
+    return results[0];
+  }
+
 
 
   // const results = await this.employeeRepository.query(queryString);

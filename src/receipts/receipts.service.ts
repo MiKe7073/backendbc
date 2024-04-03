@@ -41,12 +41,12 @@ export class ReceiptsService {
     return results[0];
   }
 
-  // async findAllspp(a: string, b: string) {
-  //   const results = await this.receiptsRepository.query(
-  //     `CALL getBestSeller('${a}','${b}')`,
-  //   );
-  //   return results[0];
-  // }
+  async findAllspp(a: string, b: string) {
+    const results = await this.receiptsRepository.query(
+      `CALL viewOrderAvg('${a}','${b}')`,
+    );
+    return results[0];
+  }
 
   findOne(id: number) {
     return this.receiptsRepository.findOneOrFail({
