@@ -42,6 +42,7 @@ export class UsestockOrdersService {
       usestockOrderItem.name = usestockOrderItem.stock.name;
       usestockOrderItem.price = usestockOrderItem.stock.price;
       usestockOrderItem.qty = oi.qty;
+      usestockOrderItem.unit = usestockOrderItem.stock.unit;
       usestockOrderItem.total = usestockOrderItem.price * usestockOrderItem.qty;
       await this.usestockorderItemsRepository.save(usestockOrderItem);
       usestockOrder.usestockorderItems.push(usestockOrderItem);
