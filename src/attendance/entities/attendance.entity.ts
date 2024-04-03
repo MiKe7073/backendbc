@@ -12,9 +12,12 @@ import {
 export class Attendance {
   @PrimaryGeneratedColumn()
   id: number;
-
+  
   @Column()
   employeeId: number;
+
+  @Column()
+  name: string;
 
   @Column({ type: 'date' })
   date: Date;
