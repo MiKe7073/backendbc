@@ -103,7 +103,7 @@ export class AttendanceService {
         where: { id: +employeeId },
       });
       console.log(employee);
-      
+
       if (!employee) {
         throw new Error('Employee not found');
       }

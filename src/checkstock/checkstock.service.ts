@@ -17,23 +17,35 @@ export class CheckstocksService {
     @InjectRepository(Stock)
     private checkstocksRepository: Repository<Stock>,
   ) {}
+  // async create(createCheckstockDto: CreateCheckstockDto) {
+  //   const checkstock = new Checkstock();
+  //   checkstock.checkstockItems = [];
+  //   console.log(createCheckstockDto.checkstockItems);
+  //   for (const oi of createCheckstockDto.checkstockItems) {
+  //     const checkstockItem = new CheckstockItem();
+  //     checkstockItem.stock = await this.checkstocksRepository.findOneBy({
+  //       id: oi.stockId,
+  //     });
+  //     checkstockItem.name = checkstockItem.stock.name;
+  //     checkstockItem.balance = checkstockItem.stock.balance;
+  //     checkstockItem.min = checkstockItem.stock.min;
+  //     checkstockItem.status = checkstockItem.stock.status;
+  //     checkstockItem.unit = checkstockItem.stock.unit;
+  //     await this.checkstockItemsRepository.save(checkstockItem);
+  //     checkstock.checkstockItems.push(checkstockItem);
+  //   }
+  //   return this.checkstockRepository.save(checkstock);
+  // }
+
   async create(createCheckstockDto: CreateCheckstockDto) {
-    const checkstock = new Checkstock();
-    checkstock.checkstockItems = [];
-    for (const oi of createCheckstockDto.checkstockItems) {
-      const checkstockItem = new CheckstockItem();
-      checkstockItem.stock = await this.checkstocksRepository.findOneBy({
-        id: oi.stockId,
-      });
-      checkstockItem.name = checkstockItem.stock.name;
-      checkstockItem.balance = checkstockItem.stock.balance;
-      checkstockItem.min = checkstockItem.stock.min;
-      checkstockItem.status = checkstockItem.stock.status;
-      checkstockItem.unit = checkstockItem.stock.unit;
+    console.log(createCheckstockDto.checkstockItems);
+    for (const ci of createCheckstockDto.checkstockItems) {
+      let checkstockItem = new CheckstockItem();
+      checkstockItem = ci;
       await this.checkstockItemsRepository.save(checkstockItem);
-      checkstock.checkstockItems.push(checkstockItem);
     }
-    return this.checkstockRepository.save(checkstock);
+
+    return this.checkstockRepository.save(createCheckstockDto);
   }
 
   findAll() {
