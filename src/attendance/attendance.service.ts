@@ -18,7 +18,11 @@ export class AttendanceService {
   ) {}
 
   findAll() {
-    return this.attendanceRepository.find();
+    try {
+      return this.attendanceRepository.find({ relations: ['employee'] });
+    } catch (error) {
+      console.log(error);
+    }
   }
   findOne(id: number) {
     return this.attendanceRepository.findOne({
@@ -32,33 +36,26 @@ export class AttendanceService {
   }
 
   async createAttendance(createAttendanceDto: CreateAttendanceDto) {
-    const employee = await this.employeeRepository.findOne({
-      where: { id: +createAttendanceDto.employeeId },
-    });
-    if (!employee) {
-      throw new Error('Employee not found');
+    try {
+      const employee = await this.employeeRepository.findOne({
+        where: { id: +createAttendanceDto.employeeId },
+      });
+      if (!employee) {
+        throw new Error('Employee not found');
+      }
+      const attendance = new Attendance();
+      attendance.employeeId = employee.id;
+      attendance.name = employee.name;
+      attendance.date = new Date();
+      console.log(attendance.date);
+
+      attendance.clockIn = new Date().toLocaleTimeString();
+      attendance.clockOut = '00:00:00';
+      attendance.workedTime = +createAttendanceDto.workedTime || 0;
+      return this.attendanceRepository.save(attendance);
+    } catch (error) {
+      console.log(error);
     }
-    const attendance = new Attendance();
-    attendance.employee = employee;
-    attendance.date = new Date();
-    console.log(attendance.date);
-
-    attendance.clockIn = new Date().toLocaleTimeString();
-
-    // if (createAttendanceDto.clockOut) {
-    //   attendance.clockOut = new Date(
-    //     createAttendanceDto.clockOut,
-    //   ).toLocaleTimeString();
-    // } else {
-    //   // If clockOut is not provided, set it to '00:00:00'
-    //   const defaultClockOutTime = new Date();
-    //   defaultClockOutTime.setHours(0, 0, 0, 0);
-    //   attendance.clockOut = defaultClockOutTime.toLocaleTimeString();
-    // }
-    attendance.clockOut = '00:00:00';
-    attendance.workedTime = +createAttendanceDto.workedTime || 0;
-
-    return this.attendanceRepository.save(attendance);
   }
   async updateAttendance(id: number, updateAttendanceDto: UpdateAttendanceDto) {
     const attendance = await this.attendanceRepository.findOne({
@@ -101,14 +98,20 @@ export class AttendanceService {
   }
 
   async findAttendanceByEmployeeId(employeeId: number) {
-    const employee = await this.employeeRepository.findOne({
-      where: { id: +employeeId },
-    });
-    if (!employee) {
-      throw new Error('Employee not found');
+    try {
+      const employee = await this.employeeRepository.findOneOrFail({
+        where: { id: +employeeId },
+      });
+      console.log(employee);
+      
+      if (!employee) {
+        throw new Error('Employee not found');
+      }
+      return await this.attendanceRepository.find({
+        where: { employee: { id: employee.id } },
+      });
+    } catch (error) {
+      console.log(error);
     }
-    return await this.attendanceRepository.find({
-      where: { employee: employee },
-    });
   }
 }

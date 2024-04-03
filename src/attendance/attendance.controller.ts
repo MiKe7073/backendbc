@@ -17,6 +17,11 @@ export class AttendanceController {
     return this.attendanceService.findOne(+id);
   }
 
+  @Get('attendancebyemployee/:employeeId')
+  findAttendanceByEmployeeId(@Param('employeeId') employeeId: string) {
+    return this.attendanceService.findAttendanceByEmployeeId(+employeeId);
+  }
+
   @Post()
   create(
     @Body() createAttendanceDto: CreateAttendanceDto,
