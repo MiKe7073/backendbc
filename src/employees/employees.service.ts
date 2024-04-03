@@ -26,13 +26,15 @@ export class EmployeesService {
   }
 
   findAll() {
-    return this.employeeRepository.find({ relations: { status: true } });
+    return this.employeeRepository.find({
+      relations: { status: true, branch: true },
+    });
   }
 
   findOne(id: number) {
     return this.employeeRepository.findOne({
       where: { id },
-      relations: { status: true },
+      relations: { status: true, branch: true },
     });
   }
 
