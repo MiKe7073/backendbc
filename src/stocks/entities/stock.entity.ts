@@ -1,6 +1,6 @@
 import { Branch } from 'src/branch/entities/branch.entity';
 import { BuystockorderItem } from 'src/buystock-orders/entities/buystock-orderitem.entity';
-// import { Checkstockitem } from 'src/checkstock/entities/checkstockitem';
+import { CheckstockItem } from 'src/checkstock/entities/checkstockitem.entity';
 import { UsestockorderItem } from 'src/usestock-orders/entities/usestock-orderitem.entity';
 import {
   Column,
@@ -53,6 +53,6 @@ export class Stock {
   )
   usestockorderItems: UsestockorderItem[];
 
-  // @OneToMany(() => Checkstockitem, (checkstockItems) => checkstockItems.stock)
-  // checkstockItems: Checkstockitem[];
+  @OneToMany(() => CheckstockItem, (checkstockItems) => checkstockItems.stock)
+  checkstockItems: CheckstockItem[];
 }

@@ -47,6 +47,9 @@ import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem
 // import { CheckstockModule } from './checkstock/checkstock.module';
 // import { Checkstock } from './checkstock/entities/checkstock.entity';
 // import { Checkstockitem } from './checkstock/entities/checkstockitem';
+import { Checkstock } from './checkstock/entities/checkstock.entity';
+import { CheckstockItem } from './checkstock/entities/checkstockitem.entity';
+import { CheckstocksModule } from './checkstock/checkstock.module';
 
 @Module({
   imports: [
@@ -80,8 +83,8 @@ import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem
         StoreExpenses,
         Usestockorder,
         UsestockorderItem,
-        // Checkstock,
-        // Checkstockitem,
+        Checkstock,
+        CheckstockItem,
       ],
       synchronize: true,
     }),
@@ -136,7 +139,7 @@ import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem
     ReceiptsModule,
     StoreexpensesModule,
     UsestockOrdersModule,
-    // CheckstockModule,
+    CheckstocksModule,
   ],
   controllers: [AppController],
   providers: [AppService],
