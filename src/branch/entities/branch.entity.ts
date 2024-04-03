@@ -34,8 +34,6 @@ export class Branch {
   })
   employees: Employee[];
 
-  @OneToMany(() => StoreExpenses, (storeexpense) => storeexpense.branch, {
-    onDelete: 'CASCADE',
-  })
-  storeexpense: StoreExpenses[];
+  @OneToMany(() => StoreExpenses, (storeExpenses) => storeExpenses.branch)
+  storeExpenses: StoreExpenses[];
 }

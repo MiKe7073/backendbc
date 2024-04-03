@@ -43,7 +43,4 @@ export class Employee {
 
   @OneToMany(() => Attendance, (attendance) => attendance.employee)
   attendances: Attendance[];
-
-  @OneToMany(() => StoreExpenses, (storeexpense) => storeexpense.employee)
-  storeexpense: StoreExpenses[];
 }

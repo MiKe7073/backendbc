@@ -17,28 +17,27 @@ export class StoreexpensesService {
     storeexpenses.status = createStoreexpenseDto.status;
     storeexpenses.total = createStoreexpenseDto.total;
     storeexpenses.due_date = createStoreexpenseDto.due_date;
-    storeexpenses.branch = JSON.parse(createStoreexpenseDto.branch);
-    storeexpenses.employee = JSON.parse(createStoreexpenseDto.employee);
+    storeexpenses.branch = typeof createStoreexpenseDto.branch === 'string' ? JSON.parse(createStoreexpenseDto.branch) : createStoreexpenseDto.branch;
     return this.storeexpensesRepository.save(storeexpenses);
   }
 
   findAll() {
     return this.storeexpensesRepository.find({
-      relations: { branch: true, employee: true },
+      relations: { branch: true },
     });
   }
 
   findOne(id: number) {
     return this.storeexpensesRepository.findOne({
       where: { id },
-      relations: { employee: true, branch: true },
+      relations: { branch: true },
     });
   }
 
   async update(id: number, updateStoreexpenseDto: UpdateStoreexpenseDto) {
     const storeexpenses = await this.storeexpensesRepository.findOneOrFail({
       where: { id },
-      relations: { employee: true, branch: true },
+      relations: { branch: true },
     });
 
     storeexpenses.type = updateStoreexpenseDto.type;
@@ -46,11 +45,10 @@ export class StoreexpensesService {
     storeexpenses.total = updateStoreexpenseDto.total;
     storeexpenses.due_date = updateStoreexpenseDto.due_date;
     storeexpenses.branch = JSON.parse(updateStoreexpenseDto.branch);
-    storeexpenses.employee = JSON.parse(updateStoreexpenseDto.employee);
     this.storeexpensesRepository.save(storeexpenses);
     const updateStoreexpense = await this.storeexpensesRepository.findOne({
       where: { id },
-      relations: { employee: true, branch: true },
+      relations: { branch: true },
     });
 
     return updateStoreexpense;

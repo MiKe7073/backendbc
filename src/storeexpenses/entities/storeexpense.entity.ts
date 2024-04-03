@@ -25,11 +25,10 @@ export class StoreExpenses {
   @Column()
   due_date: string;
 
-  @ManyToOne(() => Branch, (branch) => branch.storeexpense)
-  @JoinTable()
-  branch: Branch[];
+  @ManyToOne(() => Branch, (branch) => branch.storeExpenses)
+  branch: Branch;
 
-  @ManyToOne(() => Employee, (employee) => employee.storeexpense)
-  @JoinTable()
-  employee: Employee[];
+  // @ManyToOne(() => Employee, (employee) => employee.storeexpense)
+  // @JoinTable()
+  // employee: Employee[];
 }
