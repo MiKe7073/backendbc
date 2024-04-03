@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { CreateCheckstockDto } from './dto/create-checkstock.dto';
-import { UpdateCheckstockDto } from './dto/update-checkstock.dto';
+// import { UpdateCheckstockDto } from './dto/update-checkstock.dto';
 import { Checkstock } from './entities/checkstock.entity';
 import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -26,6 +26,10 @@ export class CheckstocksService {
         id: oi.stockId,
       });
       checkstockItem.name = checkstockItem.stock.name;
+      checkstockItem.balance = checkstockItem.stock.balance;
+      checkstockItem.min = checkstockItem.stock.min;
+      checkstockItem.status = checkstockItem.stock.status;
+      checkstockItem.unit = checkstockItem.stock.unit;
       await this.checkstockItemsRepository.save(checkstockItem);
       checkstock.checkstockItems.push(checkstockItem);
     }
@@ -45,9 +49,9 @@ export class CheckstocksService {
     });
   }
 
-  update(id: number, UpdateCheckstockDto: UpdateCheckstockDto) {
-    return `This action updates a #${id} `;
-  }
+  // update(id: number, UpdateCheckstockDto: UpdateCheckstockDto) {
+  //   return `This action updates a #${id} `;
+  // }
 
   async remove(id: number) {
     const deleteOrder = await this.checkstockRepository.findOneOrFail({
@@ -56,5 +60,11 @@ export class CheckstocksService {
     await this.checkstockRepository.remove(deleteOrder);
 
     return deleteOrder;
+  }
+
+  findAllCheckStockItems() {
+    return this.checkstockItemsRepository.find({
+      relations: { checkstock: true },
+    });
   }
 }
