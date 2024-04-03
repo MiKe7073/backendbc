@@ -58,6 +58,11 @@ export class UsersController {
     return this.usersService.findOne(+id);
   }
 
+  @Get(':email')
+  findOneByEmail(email: string) {
+    return this.usersService.findOneByEmail(email);
+  }
+
   @Post(':id')
   @UseInterceptors(
     FileInterceptor('file', {

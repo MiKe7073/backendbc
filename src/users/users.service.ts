@@ -27,20 +27,22 @@ export class UsersService {
   }
 
   findAll() {
-    return this.usersRepository.find({ relations: { role: true } });
+    return this.usersRepository.find({
+      relations: { role: true, employee: true },
+    });
   }
 
   findOne(id: number) {
     return this.usersRepository.findOne({
       where: { id },
-      relations: { role: true },
+      relations: { role: true, employee: true },
     });
   }
 
   findOneByEmail(email: string) {
     return this.usersRepository.findOneOrFail({
       where: { email },
-      relations: { role: true },
+      relations: { role: true, employee: true },
     });
   }
 
@@ -57,7 +59,7 @@ export class UsersService {
 
     const updateUser = await this.usersRepository.findOneOrFail({
       where: { id },
-      relations: { role: true },
+      relations: { role: true, employee: true },
     });
 
     updateUser.email = user.email;
@@ -69,7 +71,7 @@ export class UsersService {
     await this.usersRepository.save(updateUser);
     const result = await this.usersRepository.findOne({
       where: { id },
-      relations: { role: true },
+      relations: { role: true, employee: true },
     });
     return result;
   }
