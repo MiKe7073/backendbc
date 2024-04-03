@@ -12,9 +12,9 @@ export class ReceiptsController {
     return this.receiptsService.create(createReceiptDto);
   }
 
-  @Get()
-  findAll() {
-    return this.receiptsService.findAll();
+  @Get('getView')
+  findViewOrderAvg() {
+    return this.receiptsService.findViewOrderAvg();
   }
 
   @Get(':id')
@@ -30,5 +30,10 @@ export class ReceiptsController {
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.receiptsService.remove(+id);
+  }
+
+  @Get()
+  findAll() {
+    return this.receiptsService.findAll();
   }
 }

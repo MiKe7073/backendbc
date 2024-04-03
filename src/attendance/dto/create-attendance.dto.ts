@@ -7,6 +7,9 @@ export class CreateAttendanceDto {
   employeeId: string;
 
   @IsString()
+  name: string;
+
+  @IsString()
   date: string;
 
   @IsString()

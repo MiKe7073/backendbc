@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { CreateReceiptDto } from './dto/create-receipt.dto';
 import { UpdateReceiptDto } from './dto/update-receipt.dto';
-import { InjectRepository } from '@nestjs/typeorm';
+import { InjectConnection, InjectRepository } from '@nestjs/typeorm';
 import { Receipt } from './entities/receipt.entity';
-import { Repository } from 'typeorm';
+import { Connection, Repository } from 'typeorm';
 import { ReceiptItem } from './entities/receiptItem.entity';
 
 @Injectable()
@@ -13,6 +13,7 @@ export class ReceiptsService {
     private receiptsRepository: Repository<Receipt>,
     @InjectRepository(ReceiptItem)
     private receiptItemsRepository: Repository<ReceiptItem>,
+    @InjectConnection() private readonly connection: Connection,
   ) {}
 
   async create(createReceiptDto: CreateReceiptDto) {
@@ -61,5 +62,12 @@ export class ReceiptsService {
     await this.receiptsRepository.remove(deleteReceipt);
 
     return deleteReceipt;
+  }
+
+  async findViewOrderAvg() {
+    const results = await this.receiptsRepository.query(
+      'SELECT * FROM `viewOrderAvg`',
+    );
+    return results;
   }
 }

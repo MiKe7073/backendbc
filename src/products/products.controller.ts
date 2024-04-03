@@ -87,4 +87,9 @@ export class ProductsController {
   remove(@Param('id') id: string) {
     return this.productsService.remove(+id);
   }
+
+  @Get('/viewOrderAvg')
+  findviewOrderAvg() {
+    return this.productsService.findviewOrderAvg();
+  }
 }

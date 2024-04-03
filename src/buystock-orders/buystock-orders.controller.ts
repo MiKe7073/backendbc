@@ -1,12 +1,4 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Body,
-  Patch,
-  Param,
-  Delete,
-} from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, Delete } from '@nestjs/common';
 import { BuystockOrdersService } from './buystock-orders.service';
 import { CreateBuystockOrderDto } from './dto/create-buystock-order.dto';
 import { UpdateBuystockOrderDto } from './dto/update-buystock-order.dto';
@@ -30,7 +22,7 @@ export class BuystockOrdersController {
     return this.buystockOrdersService.findOne(+id);
   }
 
-  @Patch(':id')
+  @Post(':id')
   update(
     @Param('id') id: string,
     @Body() updateBuystockOrderDto: UpdateBuystockOrderDto,
