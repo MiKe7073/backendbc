@@ -55,32 +55,34 @@ export class EmployeesService {
 
   // }
 
-  async findAllspp(
-    name: string,
-    tel: string,
-    salary: string,
-    dateIn: string,
-    status: string,
-    branch: string,
-  ) {
-    const callQueryString = `
-      CALL insertEmployee('${name}', '${tel}', '${salary}', '${dateIn}', '${status}', '${branch}', @pResult, @pMessage);
-    `;
-    const selectQueryString = `
-      SELECT @pResult AS pResult, @pMessage AS pMessage;
-    `;
+  // async findAllspp(
+  //   name: string,
+  //   tel: string,
+  //   salary: string,
+  //   dateIn: string,
+  //   status: string,
+  //   branch: string,
+  // ) {
+  //   const callQueryString = `
+  //     CALL insertEmployee('${name}', '${tel}', '${salary}', '${dateIn}', '${status}', '${branch}', @pResult, @pMessage);
+  //   `;
+  //   const selectQueryString = `
+  //     SELECT @pResult AS pResult, @pMessage AS pMessage;
+  //   `;
 
-    console.log(callQueryString);
-    console.log(selectQueryString);
+  //   console.log(callQueryString);
+  //   console.log(selectQueryString);
 
-    // Execute CALL statement
-    await this.employeeRepository.query(callQueryString);
+  //   // Execute CALL statement
+  //   await this.employeeRepository.query(callQueryString);
 
-    // Execute SELECT statement
-    const results = await this.employeeRepository.query(selectQueryString);
+  //   // Execute SELECT statement
+  //   const results = await this.employeeRepository.query(selectQueryString);
 
-    return results[0];
-  }
+  //   return results[0];
+  // }
+
+  ///sp 2
   async findAllsppp(
     name: string,
     salary: string,
@@ -88,21 +90,22 @@ export class EmployeesService {
     status: string,
     branch: string,
   ) {
-    const callQueryString = `
-      CALL LoopEmployCount('${name}', '${salary}', '${dateIn}', '${status}', '${branch}');
-    `;
+    try {
+      const callQueryStringEmp = `
+        CALL LoopEmployCount('${name}', '${salary}', '${dateIn}', '${status}', '${branch}');
+      `;
 
-    console.log(callQueryString);
+      console.log(callQueryStringEmp);
 
-
-    // Execute CALL statement
-    await this.employeeRepository.query(callQueryString);
-
-    // Execute SELECT statement
-    const results = await this.employeeRepository.query(callQueryString);
-
-    return results[0];
+      await this.employeeRepository.query(callQueryStringEmp);
+      // Execute SELECT statement
+      const results = await this.employeeRepository.query(callQueryStringEmp);
+      return results[0];
+    } catch (error) {
+      console.error('An error occurred:', error);
+    }
   }
+
 
 
 
