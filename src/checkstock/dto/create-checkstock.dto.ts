@@ -1,5 +1,5 @@
+import { CheckstockItem } from '../entities/checkstockitem.entity';
+
 export class CreateCheckstockDto {
-  checkstockItems: {
-    stockId: number;
-  }[];
+  checkstockItems: CheckstockItem[];
 }

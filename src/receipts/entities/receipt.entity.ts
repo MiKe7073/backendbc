@@ -48,6 +48,9 @@ export class Receipt {
   cashBack: number;
 
   @Column()
+  totalQty: number;
+
+  @Column()
   paymentType: string;
 
   @ManyToOne(() => User, (user) => user.receipts, { onDelete: 'CASCADE' })

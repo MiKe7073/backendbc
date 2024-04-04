@@ -26,6 +26,9 @@ export class UsestockorderItem {
   @Column()
   total: number;
 
+  @Column()
+  unit: string;
+
   @CreateDateColumn()
   created: Date;
 

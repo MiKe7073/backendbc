@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import { IsNotEmpty} from 'class-validator';
+import { IsNotEmpty } from 'class-validator';
 import { Entity } from 'typeorm';
 @Entity()
 export class CreateSalaryDto {

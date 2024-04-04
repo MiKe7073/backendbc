@@ -21,11 +21,11 @@ export class SalariesService {
 
   findAll(): Promise<Salary[]> {
     return this.salariesRepository
-      .find(
+      .find
       // {relations: {
       //   employees:true,
       // },}
-      );
+      ();
   }
 
   findOne(id: number) {
