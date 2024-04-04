@@ -13,11 +13,15 @@ export class StoreexpensesService {
   ) {}
   create(createStoreexpenseDto: CreateStoreexpenseDto) {
     const storeexpenses = new StoreExpenses();
-    storeexpenses.type = createStoreexpenseDto.type;
     storeexpenses.status = createStoreexpenseDto.status;
     storeexpenses.total = createStoreexpenseDto.total;
+    storeexpenses.electricBill = createStoreexpenseDto.electricBill;
+    storeexpenses.waterBill = createStoreexpenseDto.waterBill;
     storeexpenses.due_date = createStoreexpenseDto.due_date;
-    storeexpenses.branch = typeof createStoreexpenseDto.branch === 'string' ? JSON.parse(createStoreexpenseDto.branch) : createStoreexpenseDto.branch;
+    storeexpenses.branch =
+      typeof createStoreexpenseDto.branch === 'string'
+        ? JSON.parse(createStoreexpenseDto.branch)
+        : createStoreexpenseDto.branch;
     return this.storeexpensesRepository.save(storeexpenses);
   }
 
@@ -34,17 +38,28 @@ export class StoreexpensesService {
     });
   }
 
+  findByDate(due_date: string) {
+    return this.storeexpensesRepository.findOne({
+      where: { due_date },
+      relations: { branch: true },
+    });
+  }
+
   async update(id: number, updateStoreexpenseDto: UpdateStoreexpenseDto) {
     const storeexpenses = await this.storeexpensesRepository.findOneOrFail({
       where: { id },
       relations: { branch: true },
     });
 
-    storeexpenses.type = updateStoreexpenseDto.type;
     storeexpenses.status = updateStoreexpenseDto.status;
+    storeexpenses.electricBill = updateStoreexpenseDto.electricBill;
+    storeexpenses.waterBill = updateStoreexpenseDto.waterBill;
     storeexpenses.total = updateStoreexpenseDto.total;
     storeexpenses.due_date = updateStoreexpenseDto.due_date;
-    storeexpenses.branch = typeof updateStoreexpenseDto.branch === 'string' ? JSON.parse(updateStoreexpenseDto.branch) : updateStoreexpenseDto.branch;
+    storeexpenses.branch =
+      typeof updateStoreexpenseDto.branch === 'string'
+        ? JSON.parse(updateStoreexpenseDto.branch)
+        : updateStoreexpenseDto.branch;
     await this.storeexpensesRepository.save(storeexpenses);
     const updateStoreexpense = await this.storeexpensesRepository.findOne({
       where: { id },

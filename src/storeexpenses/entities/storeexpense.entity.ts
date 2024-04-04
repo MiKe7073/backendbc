@@ -14,10 +14,10 @@ export class StoreExpenses {
   id: number;
 
   @Column()
-  type: string;
+  electricBill: number;
 
   @Column()
-  status: string;
+  waterBill: number;
 
   @Column()
   total: number;
@@ -25,7 +25,9 @@ export class StoreExpenses {
   @Column()
   due_date: string;
 
+  @Column()
+  status: string;
+
   @ManyToOne(() => Branch, (branch) => branch.storeExpenses)
   branch: Branch;
-
 }

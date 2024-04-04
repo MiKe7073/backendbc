@@ -30,6 +30,11 @@ export class StoreexpensesController {
     return this.storeexpensesService.findOne(+id);
   }
 
+  @Get('/duedate')
+  findByDate(@Param('duedate') duedate: string) {
+    return this.storeexpensesService.findOne(+duedate);
+  }
+
   @Patch(':id')
   update(
     @Param('id') id: string,
