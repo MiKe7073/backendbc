@@ -1,4 +1,3 @@
-/* eslint-disable prettier/prettier */
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -79,7 +78,6 @@ import { ExpensesreportModule } from './expensesreport/expensesreport.module';
         Member,
         Order,
         Employee,
-        Salary,
         Promotion,
         PromotionItem,
         Attendance,
@@ -140,7 +138,6 @@ import { ExpensesreportModule } from './expensesreport/expensesreport.module';
     AuthModule,
     BuystockOrdersModule,
     EmployeesModule,
-    SalariesModule,
     StatusModule,
     AttendanceModule,
     ReceiptsModule,
