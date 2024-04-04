@@ -146,7 +146,7 @@ import { ExpensesreportModule } from './expensesreport/expensesreport.module';
     CheckstocksModule,
     ExpensesreportModule,
   ],
-  controllers: [AppController, ExpensesreportController],
+  controllers: [AppController],
   providers: [AppService],
   exports: [],
 })

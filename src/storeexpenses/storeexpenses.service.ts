@@ -71,4 +71,8 @@ export class StoreexpensesService {
 
     return deleteStoreExpenses;
   }
+
+  reportexpenses1() {
+    return this.storeexpensesRepository.query(`SELECT * FROM store_expenses WHERE branchId = 1;`);
+}
 }
