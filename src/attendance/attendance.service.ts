@@ -69,91 +69,90 @@ export class AttendanceService {
     }
   }
   async updateAttendance(id: number) {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  async updateAttendance(id: number, updateAttendanceDto: UpdateAttendanceDto) {
-      const attendance = await this.attendanceRepository.findOne({
-        where: { id },
-      });
+    const attendance = await this.attendanceRepository.findOne({
+      where: { id },
+    });
 
-      if (!attendance) {
-        throw new Error('Attendance not found');
-      }
-
-      // const today = new Date().toLocaleDateString();
-      // if (new Date(attendance.date).toLocaleDateString() !== today) {
-      //   throw new Error('You can only clock out once a day');
-      // }
-
-      attendance.clockOut = new Date().toLocaleTimeString();
-      // console.log(new Date().toLocaleTimeString().split(':')[0]);
-      // console.log(
-      //   new Date('2024-04-02T' + attendance.clockIn + '.150Z')
-      //     .toLocaleTimeString()
-      //     .split(':')[0],
-      // );
-      // const dateStart = Number(
-      //   new Date('2024-04-02T' + attendance.clockIn + '.150Z')
-      //     .toLocaleTimeString()
-      //     .split(':')[0],
-      // );
-
-      // const endDate = Number(
-      //   new Date('2024-04-02T' + attendance.clockOut + '.150Z')
-      //     .toLocaleTimeString()
-      //     .split(':')[0],
-      // );
-      // console.log(endDate);
-      // console.log(dateStart);
-      // console.log(endDate - dateStart);
-      // attendance.workedTime = endDate - dateStart;
-      // console.log('Id:', attendance.id);
-      // console.log('Clock In:', attendance.clockIn);
-      // console.log('Clock Out:', attendance.clockOut);
-      // const clockIn = new Date(attendance.clockIn);
-      // console.log(clockIn);
-      // console.log(workerData);
-      const startTime = new Date('2024-04-02T' + attendance.clockIn + '.150Z');
-      const endTime = new Date('2024-04-02T' + attendance.clockOut + '.150Z');
-
-      // ตรวจสอบว่าเวลา Clock out เกินเที่ยงคืนหรือไม่
-      if (endTime < startTime) {
-        // ถ้าเกินเที่ยงคืน ให้เพิ่มหนึ่งวันในการคำนวณ
-        endTime.setDate(endTime.getDate() + 1);
-      }
-
-      // คำนวณระยะเวลาที่ทำงาน (worked time) จากการ Clock in และ Clock out
-      const workedTimeInMilliseconds = endTime.getTime() - startTime.getTime();
-      const workedTimeInHours = workedTimeInMilliseconds / (1000 * 60 * 60);
-      attendance.workedTime = workedTimeInHours;
-
-      // เวลาที่ทำงานในรูปแบบของหน่วยชั่วโมง
-      console.log(endTime);
-      console.log(startTime);
-      console.log(workedTimeInMilliseconds);
-      console.log('Id:', attendance.id);
-      console.log('Clock In:', attendance.clockIn);
-      console.log('Clock Out:', attendance.clockOut);
-      console.log(workerData);
-      console.log('Worked Time:', workedTimeInHours);
-
-      return await this.attendanceRepository.save(attendance);
+    if (!attendance) {
+      throw new Error('Attendance not found');
     }
+
+    // const today = new Date().toLocaleDateString();
+    // if (new Date(attendance.date).toLocaleDateString() !== today) {
+    //   throw new Error('You can only clock out once a day');
+    // }
+
+    attendance.clockOut = new Date().toLocaleTimeString();
+    // console.log(new Date().toLocaleTimeString().split(':')[0]);
+    // console.log(
+    //   new Date('2024-04-02T' + attendance.clockIn + '.150Z')
+    //     .toLocaleTimeString()
+    //     .split(':')[0],
+    // );
+    // const dateStart = Number(
+    //   new Date('2024-04-02T' + attendance.clockIn + '.150Z')
+    //     .toLocaleTimeString()
+    //     .split(':')[0],
+    // );
+
+    // const endDate = Number(
+    //   new Date('2024-04-02T' + attendance.clockOut + '.150Z')
+    //     .toLocaleTimeString()
+    //     .split(':')[0],
+    // );
+    // console.log(endDate);
+    // console.log(dateStart);
+    // console.log(endDate - dateStart);
+    // attendance.workedTime = endDate - dateStart;
+    // console.log('Id:', attendance.id);
+    // console.log('Clock In:', attendance.clockIn);
+    // console.log('Clock Out:', attendance.clockOut);
+    // const clockIn = new Date(attendance.clockIn);
+    // console.log(clockIn);
+    // console.log(workerData);
+    const startTime = new Date('2024-04-02T' + attendance.clockIn + '.150Z');
+    const endTime = new Date('2024-04-02T' + attendance.clockOut + '.150Z');
+
+    // ตรวจสอบว่าเวลา Clock out เกินเที่ยงคืนหรือไม่
+    if (endTime < startTime) {
+      // ถ้าเกินเที่ยงคืน ให้เพิ่มหนึ่งวันในการคำนวณ
+      endTime.setDate(endTime.getDate() + 1);
+    }
+
+    // คำนวณระยะเวลาที่ทำงาน (worked time) จากการ Clock in และ Clock out
+    const workedTimeInMilliseconds = endTime.getTime() - startTime.getTime();
+    const workedTimeInHours = workedTimeInMilliseconds / (1000 * 60 * 60);
+    attendance.workedTime = workedTimeInHours;
+
+    // เวลาที่ทำงานในรูปแบบของหน่วยชั่วโมง
+    console.log(endTime);
+    console.log(startTime);
+    console.log(workedTimeInMilliseconds);
+    console.log('Id:', attendance.id);
+    console.log('Clock In:', attendance.clockIn);
+    console.log('Clock Out:', attendance.clockOut);
+    console.log(workerData);
+    console.log('Worked Time:', workedTimeInHours);
+
+    return await this.attendanceRepository.save(attendance);
+  }
 
   async findAttendanceByEmployeeId(employeeId: number) {
-      try {
-        const employee = await this.employeeRepository.findOneOrFail({
-          where: { id: +employeeId },
-        });
-        console.log(employee);
+    try {
+      const employee = await this.employeeRepository.findOneOrFail({
+        where: { id: +employeeId },
+      });
+      console.log(employee);
 
-        if (!employee) {
-          throw new Error('Employee not found');
-        }
-        return await this.attendanceRepository.find({
-          where: { employee: { id: employee.id } },
-        });
-      } catch (error) {
-        console.log(error);
+      if (!employee) {
+        throw new Error('Employee not found');
       }
+      return await this.attendanceRepository.find({
+        where: { employee: { id: employee.id } },
+      });
+    } catch (error) {
+      console.log(error);
     }
   }
+}
+
