@@ -140,7 +140,8 @@ export class EmployeesController {
       createEmployeeDto.branch,
     );
   }
-  @Get('storeCountEmploy')
+  @Post('storeCountEmploy')
+
   findAllsppp(@Body() createEmployeeDto: CreateEmployeeDto) {
     return this.EmployeeService.findAllsppp(
       createEmployeeDto.name,

@@ -98,7 +98,7 @@ export class EmployeesService {
       CALL LoopEmployCounter('${name}', '${tel}', '${salary}', '${dateIn}', '${status}', '${branch}', @totalEmployees);
       `;
       const selectQueryStringEmp = `
-      SELECT @totalEmployees;
+      SELECT @totalEmployees AS totalEmployees;
     `;
 
       console.log(callQueryStringEmp);
