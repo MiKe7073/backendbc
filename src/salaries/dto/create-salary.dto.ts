@@ -4,7 +4,7 @@ import { Entity } from 'typeorm';
 @Entity()
 export class CreateSalaryDto {
   @IsNotEmpty()
-  payment_date: Date;
+  payment_date: string;;
 
   @IsNotEmpty()
   empId: number;
