@@ -17,7 +17,10 @@ export class StoreexpensesService {
     storeexpenses.status = createStoreexpenseDto.status;
     storeexpenses.total = createStoreexpenseDto.total;
     storeexpenses.due_date = createStoreexpenseDto.due_date;
-    storeexpenses.branch = typeof createStoreexpenseDto.branch === 'string' ? JSON.parse(createStoreexpenseDto.branch) : createStoreexpenseDto.branch;
+    storeexpenses.branch =
+      typeof createStoreexpenseDto.branch === 'string'
+        ? JSON.parse(createStoreexpenseDto.branch)
+        : createStoreexpenseDto.branch;
     return this.storeexpensesRepository.save(storeexpenses);
   }
 
@@ -44,7 +47,10 @@ export class StoreexpensesService {
     storeexpenses.status = updateStoreexpenseDto.status;
     storeexpenses.total = updateStoreexpenseDto.total;
     storeexpenses.due_date = updateStoreexpenseDto.due_date;
-    storeexpenses.branch = typeof updateStoreexpenseDto.branch === 'string' ? JSON.parse(updateStoreexpenseDto.branch) : updateStoreexpenseDto.branch;
+    storeexpenses.branch =
+      typeof updateStoreexpenseDto.branch === 'string'
+        ? JSON.parse(updateStoreexpenseDto.branch)
+        : updateStoreexpenseDto.branch;
     await this.storeexpensesRepository.save(storeexpenses);
     const updateStoreexpense = await this.storeexpensesRepository.findOne({
       where: { id },

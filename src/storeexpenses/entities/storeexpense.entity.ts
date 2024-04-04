@@ -27,5 +27,4 @@ export class StoreExpenses {
 
   @ManyToOne(() => Branch, (branch) => branch.storeExpenses)
   branch: Branch;
-
 }
