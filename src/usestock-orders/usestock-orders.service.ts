@@ -81,4 +81,18 @@ export class UsestockOrdersService {
 
     return deleteOrder;
   }
+
+  async findViewOrderUseStockMM() {
+    const results = await this.usestocksRepository.query(
+      'SELECT * FROM `viewUseStockGraph1`',
+    );
+    return results;
+  }
+
+  async findViewOrderUseStockYY() {
+    const results = await this.usestocksRepository.query(
+      'SELECT * FROM `viewUseStockGraph2`',
+    );
+    return results;
+  }
 }

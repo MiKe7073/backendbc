@@ -25,6 +25,16 @@ export class UsestockOrdersController {
     return this.usestockOrdersService.findAll();
   }
 
+  @Get('getUseStockGraph1')
+  findViewOrderUseStockMM() {
+    return this.usestockOrdersService.findViewOrderUseStockMM();
+  }
+
+  @Get('getUseStockGraph2')
+  findViewOrderUseStockYY() {
+    return this.usestockOrdersService.findViewOrderUseStockYY();
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.usestockOrdersService.findOne(+id);

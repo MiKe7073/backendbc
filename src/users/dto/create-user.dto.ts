@@ -4,5 +4,7 @@ export class CreateUserDto {
   name: string;
   gender: string;
   roles: string;
+  emp: string;
   image: string;
+  q;
 }

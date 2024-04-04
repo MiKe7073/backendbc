@@ -12,9 +12,19 @@ export class BuystockOrdersController {
     return this.buystockOrdersService.create(createBuystockOrderDto);
   }
 
-  @Get('getView')
+  @Get('getBuyStockGraph1')
   findViewOrderBuyStockAvg() {
     return this.buystockOrdersService.findViewOrderBuyStockAvg();
+  }
+
+  @Get('getBuyStockGraph2')
+  findViewOrderBuyStockDD() {
+    return this.buystockOrdersService.findViewOrderBuyStockDD();
+  }
+
+  @Get('getBuyStockGraph3')
+  findViewOrderBuyStockYY() {
+    return this.buystockOrdersService.findViewOrderBuyStockYY();
   }
 
   @Get()
