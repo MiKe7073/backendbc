@@ -12,7 +12,7 @@ import {
 export class Attendance {
   @PrimaryGeneratedColumn()
   id: number;
-
+  
   @Column()
   employeeId: number;
 
@@ -27,6 +27,9 @@ export class Attendance {
 
   @Column()
   clockOut: string;
+
+  @Column()
+  status: string;
 
   @Column({ default: 0 })
   workedTime: number;
