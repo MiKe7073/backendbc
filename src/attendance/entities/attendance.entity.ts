@@ -12,7 +12,7 @@ import {
 export class Attendance {
   @PrimaryGeneratedColumn()
   id: number;
-  
+
   @Column()
   employeeId: number;
 

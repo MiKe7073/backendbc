@@ -16,7 +16,7 @@ export class Salary {
   id: number;
 
   @Column()
-  pay_date: string;;
+  pay_date: string;
 
   @Column()
   emp_id: number;
