@@ -127,9 +127,8 @@ import { extname } from 'path';
 
 @Controller('employees')
 export class EmployeesController {
-  constructor(private readonly EmployeeService: EmployeesService) { }
+  constructor(private readonly EmployeeService: EmployeesService) {}
   @Post('storeEmploy')
-
   findAllspp(@Body() createEmployeeDto: CreateEmployeeDto) {
     return this.EmployeeService.findAllspp(
       createEmployeeDto.name,
@@ -141,7 +140,6 @@ export class EmployeesController {
     );
   }
   @Post('storeCountEmploy')
-
   findAllsppp(@Body() createEmployeeDto: CreateEmployeeDto) {
     return this.EmployeeService.findAllsppp(
       createEmployeeDto.name,
@@ -213,6 +211,4 @@ export class EmployeesController {
   remove(@Param('id') id: string) {
     return this.EmployeeService.remove(+id);
   }
-
-
 }

@@ -58,11 +58,11 @@ import { SalariesModule } from './salaries/salaries.module';
   imports: [
     TypeOrmModule.forRoot({
       type: 'mysql',
-      host: 'angsila.informatics.buu.ac.th',
+      host: 'localhost',
       port: 3306,
-      username: 'cscamp06',
-      password: 'YKnkRv4WBB',
-      database: 'cscamp06',
+      username: 'JA',
+      password: '1',
+      database: 'ja',
       entities: [
         Attendance,
         User,

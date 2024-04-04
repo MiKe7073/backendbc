@@ -14,7 +14,7 @@ export class ReceiptsService {
     private receiptsRepository: Repository<Receipt>,
     @InjectRepository(ReceiptItem)
     private receiptItemsRepository: Repository<ReceiptItem>,
-  ) { }
+  ) {}
 
   async create(createReceiptDto: CreateReceiptDto) {
     console.log(createReceiptDto);

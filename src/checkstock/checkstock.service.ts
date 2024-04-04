@@ -50,14 +50,17 @@ export class CheckstocksService {
 
   findAll() {
     return this.checkstockRepository.find({
-      relations: { checkstockItems: true },
+      relations: { checkstockItems: true, user: true },
+      order: {
+        id: 'DESC',
+      },
     });
   }
 
   findOne(id: number) {
     return this.checkstockRepository.findOneOrFail({
       where: { id },
-      relations: { checkstockItems: true },
+      relations: { checkstockItems: true, user: true },
     });
   }
 

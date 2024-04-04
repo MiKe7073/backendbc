@@ -14,9 +14,9 @@ export class StoreexpensesService {
   create(createStoreexpenseDto: CreateStoreexpenseDto) {
     const storeexpenses = new StoreExpenses();
     storeexpenses.status = createStoreexpenseDto.status;
-    storeexpenses.total = createStoreexpenseDto.total;
-    storeexpenses.electricBill = createStoreexpenseDto.electricBill;
-    storeexpenses.waterBill = createStoreexpenseDto.waterBill;
+    storeexpenses.electricBill = parseInt(createStoreexpenseDto.electricBill);
+    storeexpenses.waterBill = parseInt(createStoreexpenseDto.waterBill);
+    storeexpenses.total = storeexpenses.electricBill + storeexpenses.waterBill;
     storeexpenses.due_date = createStoreexpenseDto.due_date;
     storeexpenses.branch =
       typeof createStoreexpenseDto.branch === 'string'
@@ -45,9 +45,9 @@ export class StoreexpensesService {
     });
 
     storeexpenses.status = updateStoreexpenseDto.status;
-    storeexpenses.electricBill = updateStoreexpenseDto.electricBill;
-    storeexpenses.waterBill = updateStoreexpenseDto.waterBill;
-    storeexpenses.total = updateStoreexpenseDto.total;
+    storeexpenses.electricBill = parseInt(updateStoreexpenseDto.electricBill);
+    storeexpenses.waterBill = parseInt(updateStoreexpenseDto.waterBill);
+    storeexpenses.total = storeexpenses.electricBill + storeexpenses.waterBill;
     storeexpenses.due_date = updateStoreexpenseDto.due_date;
     storeexpenses.branch =
       typeof updateStoreexpenseDto.branch === 'string'

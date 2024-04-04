@@ -19,7 +19,7 @@ import { extname } from 'path';
 
 @Controller('stocks')
 export class StocksController {
-  constructor(private readonly StockService: StocksService) { }
+  constructor(private readonly StockService: StocksService) {}
   @Post('storeStock')
   findAllspp(@Body() createEmployeeDto: CreateReportDto) {
     return this.StockService.findAllspp(
