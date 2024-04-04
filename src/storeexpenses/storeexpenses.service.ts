@@ -38,13 +38,6 @@ export class StoreexpensesService {
     });
   }
 
-  findByDate(due_date: string) {
-    return this.storeexpensesRepository.findOne({
-      where: { due_date },
-      relations: { branch: true },
-    });
-  }
-
   async update(id: number, updateStoreexpenseDto: UpdateStoreexpenseDto) {
     const storeexpenses = await this.storeexpensesRepository.findOneOrFail({
       where: { id },

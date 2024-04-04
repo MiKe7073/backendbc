@@ -1,12 +1,5 @@
 import { Branch } from 'src/branch/entities/branch.entity';
-import { Employee } from 'src/employees/entities/employee.entity';
-import {
-  Column,
-  Entity,
-  JoinTable,
-  ManyToOne,
-  PrimaryGeneratedColumn,
-} from 'typeorm';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class StoreExpenses {

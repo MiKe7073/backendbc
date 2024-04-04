@@ -20,19 +20,14 @@ export class StoreexpensesController {
     return this.storeexpensesService.create(createStoreexpenseDto);
   }
 
-  @Get()
-  findAll() {
-    return this.storeexpensesService.findAll();
-  }
-
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.storeexpensesService.findOne(+id);
   }
 
-  @Get('/duedate')
-  findByDate(@Param('duedate') duedate: string) {
-    return this.storeexpensesService.findOne(+duedate);
+  @Get()
+  findAll() {
+    return this.storeexpensesService.findAll();
   }
 
   @Patch(':id')

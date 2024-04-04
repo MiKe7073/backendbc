@@ -12,6 +12,7 @@ import {
 
 @Entity()
 export class Salary {
+  
   @PrimaryGeneratedColumn()
   id: number;
 
