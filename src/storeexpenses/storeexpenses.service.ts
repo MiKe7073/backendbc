@@ -72,9 +72,10 @@ export class StoreexpensesService {
     return deleteStoreExpenses;
   }
 
-  reportexpenses1() {
-    return this.storeexpensesRepository.query(
-      `SELECT * FROM store_expenses WHERE branchId = 1;`,
+  async reportexpenses1() {
+    const results = await this.storeexpensesRepository.query(
+      'SELECT * FROM `reportexpenses1`',
     );
+    return results;
   }
 }

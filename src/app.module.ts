@@ -52,8 +52,6 @@ import { CheckstockItem } from './checkstock/entities/checkstockitem.entity';
 import { CheckstocksModule } from './checkstock/checkstock.module';
 import { Salary } from './salaries/entities/salary.entity';
 import { SalariesModule } from './salaries/salaries.module';
-import { ExpensesreportController } from './expensesreport/expensesreport.controller';
-import { ExpensesreportModule } from './expensesreport/expensesreport.module';
 
 @Module({
   imports: [
@@ -144,7 +142,6 @@ import { ExpensesreportModule } from './expensesreport/expensesreport.module';
     StoreexpensesModule,
     UsestockOrdersModule,
     CheckstocksModule,
-    ExpensesreportModule,
   ],
   controllers: [AppController],
   providers: [AppService],
