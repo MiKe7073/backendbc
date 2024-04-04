@@ -26,6 +26,9 @@ export class BuystockorderItem {
   @Column()
   total: number;
 
+  @Column()
+  unit: string;
+
   @CreateDateColumn()
   created: Date;
 

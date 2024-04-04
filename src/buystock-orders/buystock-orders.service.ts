@@ -33,14 +33,18 @@ export class BuystockOrdersService {
       buystockOrderItem.stock = await this.buystocksRepository.findOneBy({
         id: oi.productId,
       });
+      const stock = buystockOrderItem.stock; //
+      stock.balance = stock.balance + oi.qty; //
       buystockOrderItem.name = buystockOrderItem.stock.name;
       buystockOrderItem.price = buystockOrderItem.stock.price;
       buystockOrderItem.qty = oi.qty;
+      buystockOrderItem.unit = buystockOrderItem.stock.unit;
       buystockOrderItem.total = buystockOrderItem.price * buystockOrderItem.qty;
       await this.buystockorderItemsRepository.save(buystockOrderItem);
       buystockOrder.buystockorderItems.push(buystockOrderItem);
       buystockOrder.total += buystockOrderItem.total;
       buystockOrder.qty += buystockOrderItem.qty;
+      this.buystocksRepository.save(stock); //
     }
     return this.buystockordersRepository.save(buystockOrder);
   }

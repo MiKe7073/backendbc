@@ -7,6 +7,9 @@ export class CreateAttendanceDto {
   employeeId: string;
 
   @IsString()
+  name: string;
+
+  @IsString()
   date: string;
 
   @IsString()
@@ -14,6 +17,9 @@ export class CreateAttendanceDto {
 
   @IsString()
   clockOut: string;
+
+  @IsString()
+  status: string;
 
   @IsString()
   workedTime: string;

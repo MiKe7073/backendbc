@@ -15,6 +15,9 @@ export class Member {
   @Column()
   point: string;
 
+  @Column({ nullable: true })
+  spent: number;
+
   @OneToMany(() => Receipt, (receipt) => receipt.member)
   receipts: Receipt[];
 }

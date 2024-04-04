@@ -4,5 +4,4 @@ export class CreateStoreexpenseDto {
   total: number;
   due_date: string;
   branch: string;
-  employee: string;
 }

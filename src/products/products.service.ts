@@ -69,4 +69,8 @@ export class ProductsService {
 
     return deleteProduct;
   }
+
+  async findviewOrderAvg() {
+    return await this.productsRepository.query('SELECT * FROM `viewOrderAvg`');
+  }
 }

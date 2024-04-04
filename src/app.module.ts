@@ -45,6 +45,14 @@ import { StoreExpenses } from './storeexpenses/entities/storeexpense.entity';
 import { UsestockOrdersModule } from './usestock-orders/usestock-orders.module';
 import { Usestockorder } from './usestock-orders/entities/usestock-order.entity';
 import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem.entity';
+// import { CheckstockModule } from './checkstock/checkstock.module';
+// import { Checkstock } from './checkstock/entities/checkstock.entity';
+// import { Checkstockitem } from './checkstock/entities/checkstockitem';
+import { Checkstock } from './checkstock/entities/checkstock.entity';
+import { CheckstockItem } from './checkstock/entities/checkstockitem.entity';
+import { CheckstocksModule } from './checkstock/checkstock.module';
+import { Salary } from './salaries/entities/salary.entity';
+import { SalariesModule } from './salaries/salaries.module';
 
 @Module({
   imports: [
@@ -69,6 +77,7 @@ import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem
         Member,
         Order,
         Employee,
+        Salary,
         Promotion,
         PromotionItem,
         Attendance,
@@ -78,6 +87,8 @@ import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem
         StoreExpenses,
         Usestockorder,
         UsestockorderItem,
+        Checkstock,
+        CheckstockItem,
       ],
       synchronize: true,
     }),
@@ -127,11 +138,13 @@ import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem
     AuthModule,
     BuystockOrdersModule,
     EmployeesModule,
+    SalariesModule,
     StatusModule,
     AttendanceModule,
     ReceiptsModule,
     StoreexpensesModule,
     UsestockOrdersModule,
+    CheckstocksModule,
   ],
   controllers: [AppController],
   providers: [AppService],
