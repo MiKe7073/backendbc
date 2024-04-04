@@ -20,6 +20,7 @@ export class UsersService {
     user.name = createUserDto.name;
     user.gender = createUserDto.gender;
     user.role = JSON.parse(createUserDto.roles);
+    user.employee = JSON.parse(createUserDto.emp);
     if (createUserDto.image && createUserDto.image !== '') {
       user.image = createUserDto.image;
     }
