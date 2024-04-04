@@ -30,6 +30,9 @@ export class Buystockorder {
   @OneToMany(
     () => BuystockorderItem,
     (buystockorderItems) => buystockorderItems.buystockorders,
+    {
+      onDelete: 'CASCADE',
+    },
   )
   buystockorderItems: BuystockorderItem[];
 

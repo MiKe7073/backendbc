@@ -74,4 +74,9 @@ export class BuystockOrdersService {
 
     return deleteOrder;
   }
+
+  async findViewOrderBuyStockAvg() {
+    const results = await this.buystocksRepository.query('SELECT * FROM ` `');
+    return results;
+  }
 }
