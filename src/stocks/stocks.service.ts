@@ -59,7 +59,7 @@ export class StocksService {
       where: { id },
     });
     stock.name = updateStockDto.name;
-    stock.price = parseFloat(updateStockDto.min);
+    stock.price = parseFloat(updateStockDto.price);
     stock.min = parseFloat(updateStockDto.min);
     stock.balance = parseFloat(updateStockDto.balance);
     stock.unit = updateStockDto.unit;
