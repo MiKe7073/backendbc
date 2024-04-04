@@ -55,7 +55,7 @@ export class UsestockOrdersService {
 
   findAll() {
     return this.usestockordersRepository.find({
-      relations: { usestockorderItems: true },
+      relations: { usestockorderItems: true, user: true },
       order: {
         id: 'desc',
       },
@@ -65,7 +65,7 @@ export class UsestockOrdersService {
   findOne(id: number) {
     return this.usestockordersRepository.findOneOrFail({
       where: { id },
-      relations: { usestockorderItems: true },
+      relations: { usestockorderItems: true, user: true },
     });
   }
 

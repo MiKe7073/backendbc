@@ -11,7 +11,7 @@ export class StocksService {
   constructor(
     @InjectRepository(Stock)
     private StocksRepository: Repository<Stock>,
-  ) { }
+  ) {}
   create(createStockDto: CreateStockDto) {
     const stock = new Stock();
     stock.name = createStockDto.name;
@@ -31,10 +31,7 @@ export class StocksService {
       relations: { branch: true },
     });
   }
-  async findAllspp(
-    status: string,
-    unit: string,
-  ) {
+  async findAllspp(status: string, unit: string) {
     const callQueryString = `
       CALL GetMaterialInfo('${status}', '${unit}');
     `;
