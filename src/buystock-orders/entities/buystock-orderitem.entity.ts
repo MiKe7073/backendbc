@@ -44,6 +44,8 @@ export class BuystockorderItem {
   )
   buystockorders: Buystockorder;
 
-  @ManyToOne(() => Stock, (stock) => stock.buystockorderItems)
+  @ManyToOne(() => Stock, (stock) => stock.buystockorderItems, {
+    onDelete: 'CASCADE',
+  })
   stock: Stock;
 }
