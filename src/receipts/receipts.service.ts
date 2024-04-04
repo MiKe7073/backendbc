@@ -34,6 +34,7 @@ export class ReceiptsService {
         user: true,
         member: true,
         promotions: true,
+        branch: true,
       },
     });
   }
