@@ -52,6 +52,9 @@ export class BuystockOrdersService {
   findAll() {
     return this.buystockordersRepository.find({
       relations: { buystockorderItems: true, user: true },
+      order: {
+        id: 'DESC',
+      },
     });
   }
 
