@@ -28,7 +28,4 @@ export class StoreExpenses {
   @ManyToOne(() => Branch, (branch) => branch.storeExpenses)
   branch: Branch;
 
-  // @ManyToOne(() => Employee, (employee) => employee.storeexpense)
-  // @JoinTable()
-  // employee: Employee[];
 }
