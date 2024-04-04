@@ -50,6 +50,8 @@ import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem
 import { Checkstock } from './checkstock/entities/checkstock.entity';
 import { CheckstockItem } from './checkstock/entities/checkstockitem.entity';
 import { CheckstocksModule } from './checkstock/checkstock.module';
+import { Salary } from './salaries/entities/salary.entity';
+import { SalariesModule } from './salaries/salaries.module';
 
 @Module({
   imports: [

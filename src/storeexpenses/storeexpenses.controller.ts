@@ -42,4 +42,9 @@ export class StoreexpensesController {
   remove(@Param('id') id: string) {
     return this.storeexpensesService.remove(+id);
   }
+
+  @Get('reportexpenses1')
+  reportexpenses1() {
+    return this.storeexpensesService.reportexpenses1();
+  }
 }
