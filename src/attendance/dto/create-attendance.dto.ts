@@ -19,5 +19,8 @@ export class CreateAttendanceDto {
   clockOut: string;
 
   @IsString()
+  status: string;
+
+  @IsString()
   workedTime: string;
 }
