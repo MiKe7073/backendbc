@@ -5,4 +5,6 @@ export class CreateEmployeeDto {
   dateIn: string;
   image: string;
   status: string;
+  result?: number;
+  branch?: string;
 }

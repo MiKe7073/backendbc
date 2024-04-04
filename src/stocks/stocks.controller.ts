@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import {
   Controller,
   Get,
@@ -9,7 +10,7 @@ import {
   UploadedFile,
 } from '@nestjs/common';
 import { StocksService } from './stocks.service';
-import { CreateStockDto } from './dto/create-stock.dto';
+import { CreateReportDto, CreateStockDto } from './dto/create-stock.dto';
 import { UpdateStockDto } from './dto/update-stock.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
@@ -18,7 +19,14 @@ import { extname } from 'path';
 
 @Controller('stocks')
 export class StocksController {
-  constructor(private readonly StockService: StocksService) {}
+  constructor(private readonly StockService: StocksService) { }
+  @Post('storeStock')
+  findAllspp(@Body() createEmployeeDto: CreateReportDto) {
+    return this.StockService.findAllspp(
+      createEmployeeDto.status,
+      createEmployeeDto.unit + '',
+    );
+  }
   // Create
   @Post()
   @UseInterceptors(

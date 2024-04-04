@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { Injectable } from '@nestjs/common';
 import { CreateReceiptDto } from './dto/create-receipt.dto';
 import { UpdateReceiptDto } from './dto/update-receipt.dto';
@@ -13,8 +14,7 @@ export class ReceiptsService {
     private receiptsRepository: Repository<Receipt>,
     @InjectRepository(ReceiptItem)
     private receiptItemsRepository: Repository<ReceiptItem>,
-    @InjectConnection() private readonly connection: Connection,
-  ) {}
+  ) { }
 
   async create(createReceiptDto: CreateReceiptDto) {
     console.log(createReceiptDto);
@@ -26,7 +26,6 @@ export class ReceiptsService {
 
     return this.receiptsRepository.save(createReceiptDto);
   }
-
   findAll() {
     return this.receiptsRepository.find({
       relations: {
@@ -37,6 +36,17 @@ export class ReceiptsService {
         branch: true,
       },
     });
+  }
+  async findAllsp() {
+    const results = await this.receiptsRepository.query('CALL getBestSeller()');
+    return results[0];
+  }
+
+  async findAllspp(a: string, b: string) {
+    const results = await this.receiptsRepository.query(
+      `CALL viewOrderAvg('${a}','${b}')`,
+    );
+    return results[0];
   }
 
   findOne(id: number) {
