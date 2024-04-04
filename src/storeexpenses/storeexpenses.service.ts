@@ -73,6 +73,8 @@ export class StoreexpensesService {
   }
 
   reportexpenses1() {
-    return this.storeexpensesRepository.query(`SELECT * FROM store_expenses WHERE branchId = 1;`);
-}
+    return this.storeexpensesRepository.query(
+      `SELECT * FROM store_expenses WHERE branchId = 1;`,
+    );
+  }
 }
