@@ -81,4 +81,25 @@ export class ReceiptsService {
     );
     return results;
   }
+
+  async findReceiptInRangeDate(type: string, startDate: string, endDate: string): Promise<any> {
+    try {
+      // Execute the SET statement to set @startDate
+      await this.receiptsRepository.query(`SET @startDate = STR_TO_DATE('${startDate}', '%d-%m-%Y')`);
+  
+      // Execute the SET statement to set @endDate
+      await this.receiptsRepository.query(`SET @endDate = STR_TO_DATE('${endDate}', '%d-%m-%Y')`);
+  
+      // Execute the stored procedure GetReceiptsByDateRange
+      const [results] = await this.receiptsRepository.query(`
+        CALL GetReceiptsByDateRange('${type}', @startDate, @endDate)
+      `);
+  
+      return results;
+    } catch (error) {
+      console.error('Error occurred:', error);
+      throw error; // Rethrow the error for handling by the caller
+    }
+  }
+  
 }
