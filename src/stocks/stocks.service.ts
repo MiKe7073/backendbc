@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { Injectable } from '@nestjs/common';
 import { CreateStockDto } from './dto/create-stock.dto';
 import { UpdateStockDto } from './dto/update-stock.dto';
@@ -10,7 +11,7 @@ export class StocksService {
   constructor(
     @InjectRepository(Stock)
     private StocksRepository: Repository<Stock>,
-  ) {}
+  ) { }
   create(createStockDto: CreateStockDto) {
     const stock = new Stock();
     stock.name = createStockDto.name;
@@ -29,6 +30,24 @@ export class StocksService {
     return this.StocksRepository.find({
       relations: { branch: true },
     });
+  }
+  async findAllspp(
+    status: string,
+    unit: string,
+  ) {
+    const callQueryString = `
+      CALL GetMaterialInfo('${status}', '${unit}');
+    `;
+
+    console.log(callQueryString);
+
+    // Execute CALL statement
+    await this.StocksRepository.query(callQueryString);
+
+    // Execute SELECT statement
+    const results = await this.StocksRepository.query(callQueryString);
+
+    return results[0];
   }
 
   findOne(id: number) {

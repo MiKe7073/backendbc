@@ -4,7 +4,6 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Attendance } from './entities/attendance.entity';
 import { CreateAttendanceDto } from './dto/create-attendance.dto';
-import { UpdateAttendanceDto } from './dto/update-attendance.dto';
 import { Employee } from 'src/employees/entities/employee.entity';
 import { workerData } from 'worker_threads';
 
@@ -15,7 +14,7 @@ export class AttendanceService {
     private readonly attendanceRepository: Repository<Attendance>,
     @InjectRepository(Employee)
     private readonly employeeRepository: Repository<Employee>,
-  ) {}
+  ) { }
 
   findAll() {
     try {
@@ -60,7 +59,7 @@ export class AttendanceService {
       attendance.workedTime = 0;
 
       const today = new Date().toLocaleDateString();
-      if (new Date(attendance.date).toLocaleDateString() !== today) {
+      if (new Date(attendance.date).toLocaleDateString() === today) {
         throw new Error('You can only clock in once a day');
       }
 
@@ -69,7 +68,7 @@ export class AttendanceService {
       console.log(error);
     }
   }
-  async updateAttendance(id: number, updateAttendanceDto: UpdateAttendanceDto) {
+  async updateAttendance(id: number) {
     const attendance = await this.attendanceRepository.findOne({
       where: { id },
     });
@@ -156,3 +155,4 @@ export class AttendanceService {
     }
   }
 }
+

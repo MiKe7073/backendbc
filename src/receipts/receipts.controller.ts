@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { Controller, Get, Post, Body, Param, Delete } from '@nestjs/common';
 import { ReceiptsService } from './receipts.service';
 import { CreateReceiptDto } from './dto/create-receipt.dto';
@@ -5,7 +6,7 @@ import { UpdateReceiptDto } from './dto/update-receipt.dto';
 
 @Controller('receipts')
 export class ReceiptsController {
-  constructor(private readonly receiptsService: ReceiptsService) {}
+  constructor(private readonly receiptsService: ReceiptsService) { }
 
   @Post()
   create(@Body() createReceiptDto: CreateReceiptDto) {
@@ -15,6 +16,11 @@ export class ReceiptsController {
   @Get('getView')
   findViewOrderAvg() {
     return this.receiptsService.findViewOrderAvg();
+  }
+
+  @Get('sp')
+  findAllsp() {
+    return this.receiptsService.findAllsp();
   }
 
   @Get(':id')

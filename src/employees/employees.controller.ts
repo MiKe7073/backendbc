@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 // import {
 //   Controller,
 //   Get,
@@ -126,7 +127,31 @@ import { extname } from 'path';
 
 @Controller('employees')
 export class EmployeesController {
-  constructor(private readonly EmployeeService: EmployeesService) {}
+  constructor(private readonly EmployeeService: EmployeesService) { }
+  @Post('storeEmploy')
+
+  findAllspp(@Body() createEmployeeDto: CreateEmployeeDto) {
+    return this.EmployeeService.findAllspp(
+      createEmployeeDto.name,
+      createEmployeeDto.tel,
+      createEmployeeDto.salary,
+      createEmployeeDto.dateIn,
+      createEmployeeDto.status,
+      createEmployeeDto.branch,
+    );
+  }
+  @Post('storeCountEmploy')
+
+  findAllsppp(@Body() createEmployeeDto: CreateEmployeeDto) {
+    return this.EmployeeService.findAllsppp(
+      createEmployeeDto.name,
+      createEmployeeDto.tel,
+      createEmployeeDto.salary,
+      createEmployeeDto.dateIn,
+      createEmployeeDto.status,
+      createEmployeeDto.branch,
+    );
+  }
   // Create
   @Post()
   @UseInterceptors(
@@ -188,4 +213,6 @@ export class EmployeesController {
   remove(@Param('id') id: string) {
     return this.EmployeeService.remove(+id);
   }
+
+
 }
