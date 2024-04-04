@@ -11,7 +11,7 @@ export class EmployeesService {
   constructor(
     @InjectRepository(Employee)
     private employeeRepository: Repository<Employee>,
-  ) { }
+  ) {}
 
   create(createEmployeeDto: CreateEmployeeDto) {
     const employee = new Employee();
@@ -111,9 +111,6 @@ export class EmployeesService {
       console.error('An error occurred:', error);
     }
   }
-
-
-
 
   // const results = await this.employeeRepository.query(queryString);
 

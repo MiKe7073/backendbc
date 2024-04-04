@@ -14,7 +14,7 @@ export class AttendanceService {
     private readonly attendanceRepository: Repository<Attendance>,
     @InjectRepository(Employee)
     private readonly employeeRepository: Repository<Employee>,
-  ) { }
+  ) {}
 
   findAll() {
     try {
@@ -155,4 +155,3 @@ export class AttendanceService {
     }
   }
 }
-
