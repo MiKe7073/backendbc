@@ -51,17 +51,14 @@ export class BuystockOrdersService {
 
   findAll() {
     return this.buystockordersRepository.find({
-      relations: { buystockorderItems: true },
-      order: {
-        id: 'desc',
-      },
+      relations: { buystockorderItems: true, user: true },
     });
   }
 
   findOne(id: number) {
     return this.buystockordersRepository.findOneOrFail({
       where: { id },
-      relations: { buystockorderItems: true },
+      relations: { buystockorderItems: true, user: true },
     });
   }
 
