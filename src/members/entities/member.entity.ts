@@ -16,7 +16,7 @@ export class Member {
   point: string;
 
   @Column({ nullable: true })
-  spent: number
+  spent: number;
 
   @OneToMany(() => Receipt, (receipt) => receipt.member)
   receipts: Receipt[];
