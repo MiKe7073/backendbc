@@ -1,4 +1,3 @@
-/* eslint-disable prettier/prettier */
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -51,18 +50,16 @@ import { UsestockorderItem } from './usestock-orders/entities/usestock-orderitem
 import { Checkstock } from './checkstock/entities/checkstock.entity';
 import { CheckstockItem } from './checkstock/entities/checkstockitem.entity';
 import { CheckstocksModule } from './checkstock/checkstock.module';
-import { Salary } from './salaries/entities/salary.entity';
-import { SalariesModule } from './salaries/salaries.module';
 
 @Module({
   imports: [
     TypeOrmModule.forRoot({
       type: 'mysql',
-      host: 'localhost',
+      host: 'angsila.informatics.buu.ac.th',
       port: 3306,
-      username: 'JA',
-      password: '1',
-      database: 'ja',
+      username: 'cscamp06',
+      password: 'YKnkRv4WBB',
+      database: 'cscamp06',
       entities: [
         Attendance,
         User,
@@ -77,7 +74,6 @@ import { SalariesModule } from './salaries/salaries.module';
         Member,
         Order,
         Employee,
-        Salary,
         Promotion,
         PromotionItem,
         Attendance,
@@ -138,7 +134,6 @@ import { SalariesModule } from './salaries/salaries.module';
     AuthModule,
     BuystockOrdersModule,
     EmployeesModule,
-    SalariesModule,
     StatusModule,
     AttendanceModule,
     ReceiptsModule,
