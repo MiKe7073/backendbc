@@ -34,11 +34,9 @@ export class Employee {
   image: string;
 
   @ManyToOne(() => Status, (status) => status.employees)
-  @JoinTable()
   status: Status[];
 
   @ManyToOne(() => Branch, (branch) => branch.employees)
-  @JoinTable()
   branch: Branch[];
 
   @OneToMany(() => Attendance, (attendance) => attendance.employee)
