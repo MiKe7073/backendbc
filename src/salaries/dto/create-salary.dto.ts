@@ -4,23 +4,23 @@ import { Entity } from 'typeorm';
 @Entity()
 export class CreateSalaryDto {
   @IsNotEmpty()
-  payment_date: string;
+  pay_date: string;
 
   @IsNotEmpty()
-  empId: number;
+  emp_id: number;
 
   @IsNotEmpty()
-  name: string;
+  emp_name: string;
 
   @IsNotEmpty()
   type: string;
 
   @IsNotEmpty()
-  period: string;
+  pay_period: string;
 
   @IsNotEmpty()
   pay: number;
 
   @IsNotEmpty()
-  workHour: number;
+  work_hour: number;
 }
